@@ -55,20 +55,22 @@ Leave it off when an app-specific field and its AVD cards are sufficient, or whe
 
 ## Where the option appears
 
-The labels and available choices depend on the selected Show as option:
+The field must be named first. The labels and available choices depend on the selected Show as option:
 
 | Field | Current repair-screen behavior |
 | --- | --- |
 | **Text** | Offered for standard Show as types such as Artist, Album, and Track; not for **Sensor (Default)**. |
 | **Number** | **Sensor (Default)** uses the separately worded **Create Default Flowcards** option. Other Number representations show **Create real field and Default Flowcards**. Generic Sensor and Slider are app-defined types, not a named standard temperature, power, or energy capability. |
 | **Yes/No** | Offered for standard Boolean capabilities, such as motion or contact alarms; not for the generic Sensor, custom Alarm, or legacy on/off mode. For motion/contact, **Disable Zone Activity** appears when the real-field option is enabled. |
-| **Button** | Offered for applicable representations, including explicit **On/Off** and **Push Button** selections, and standard Button capabilities. The app's indicator-only, separate-indicator, hidden-on/off, and button-tab modes do not show it. Button 1 and later Buttons are handled differently for some app-defined modes. |
-| **List** | Offered for standard Homey enum capabilities; not for the app's **Picker (Default)**, **Ternary**, or **Custom list** modes. Those app modes still have AVD List cards. |
+| **Button** | Offered for applicable representations, including explicitly selected **On/Off** and **Push Button (Default)**, and standard Button capabilities. It is hidden while Show as is unset, and for indicator-only, separate-indicator, hidden-on/off, and button-tab modes. Button 1 and later Buttons are handled differently for some app-defined modes. |
+| **List** | Offered for standard Homey enum capabilities; not when **Picker (Default)**, **Ternary**, or **Custom list** is selected. Those app modes still have AVD List cards. When Show as is unset the screen can show the checkbox, but the app falls back to an app-defined picker; select a representation explicitly. |
 | **Camera** | No Show as or real-field checkbox; use the camera URL or image-token action. |
 
 For generic Number **Sensor (Default)**, the setting selects a different app-provided numeric capability for default cards. It does not turn an arbitrary value into `measure_temperature`, `measure_power`, or another standard type. The label for **Slider** uses the broader wording, but Slider also remains an app-defined numeric capability. For a standard type, select the matching standard Show as capability explicitly.
 
 The interface can show a generic fallback label such as **Create Flow Cards** if a translation is unavailable. Check your actual screen and app version. See [Show as reference](AVD-Show-As-Reference) for the available standard and app-defined types.
+
+For the complete combination of **Show as**, checkbox, and **Icon** availability, including the Button icon trade-off, see [When each control is shown](AVD-Field-Configuration#when-each-control-is-shown).
 
 ## Step-by-step: a standard temperature field
 
@@ -111,7 +113,7 @@ Changing the checkbox or Show as may replace a capability. Existing default card
 
 ## Troubleshooting
 
-- **Checkbox missing:** Check the field type and Show as selection in the table above. Custom lists use AVD List cards rather than this option.
+- **Checkbox missing:** Name the field, then check its type and explicit Show as selection in the table above. Custom lists use AVD List cards rather than this option.
 - **Default card missing:** Save the field, verify the standard capability, field position, app/Homey version, and device class, and reopen the Flow editor. Some capabilities do not provide the card you expect.
 - **The AVD is not visible in Climate or another Homey feature:** Check that all required standard capabilities are present and that the device class and Homey version are compatible. The checkbox alone is not a guarantee.
 - **A Flow unexpectedly runs twice:** Check for both default and AVD-specific triggers, duplicate Flows, and React plus Flow control. **Nothing else** only governs the AVD-specific trigger option.

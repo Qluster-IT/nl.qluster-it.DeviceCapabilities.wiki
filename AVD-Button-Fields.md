@@ -24,10 +24,12 @@ The [complete Button Show as reference](AVD-Show-As-Reference#buttons) lists the
 
 Some Button modes offer **Create real field and Default Flowcards**. Button 1 and later Buttons are handled differently for certain app-defined modes; selecting the option does not guarantee every Button has the same unsuffixed standard capability. See [Real fields and default Flow cards](AVD-Real-Fields-and-Flow-Cards).
 
+For explicitly selected **Push Button (Default)** and **On/Off**, the field **Icon** selector is available only while that checkbox is off. Enabling it clears the selected field icon. **On/Off (Button Tab)** has an Icon selector but no real-field checkbox; the first-Button indicator/hidden modes and standard Homey Button capabilities have no field Icon selector. See the [full availability table](AVD-Field-Configuration#when-each-control-is-shown).
+
 ## Create and connect a button
 
 1. In repair choose **Create Button**, enter a name, and choose the desired **Show as** behavior.
-2. Where offered, choose a field icon and whether to create Homey's default capability Flow cards.
+2. Where offered, decide whether to create Homey's default capability Flow cards. Choose a field icon only if the resulting combination offers the Icon selector.
 3. Save. Create an AVD **Button pushed** trigger for this field and connect the appropriate real-device action. For persistent controls, choose the trigger's set/changed and value options intentionally.
 4. If the real device can also be operated elsewhere, add a separate feedback Flow that updates the button or use compatible reflection.
 5. In a feedback **Set Button** action, choose **Nothing else** if the state update should not execute button When cards. Test on, off, repeated presses, and direct changes on the real device.

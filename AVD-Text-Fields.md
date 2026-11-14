@@ -23,6 +23,8 @@ Some configurations offer **Create Hidden Fields** when creating a tag. Read the
 
 Standard media representations offer **Create real field and Default Flowcards**; the generic Text sensor does not. The option and its migration risks are explained in [Real fields and default Flow cards](AVD-Real-Fields-and-Flow-Cards).
 
+The field **Icon** selector is shown for the generic Text sensor, not for standard media representations. Switching to a media representation clears the field-icon selection. See [When each control is shown](AVD-Field-Configuration#when-each-control-is-shown).
+
 See the [complete Text Show as options](AVD-Show-As-Reference#text), including capability IDs and version information. Labels are localized, and future library releases may add options.
 
 ## Example: tile summary

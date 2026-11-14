@@ -20,6 +20,8 @@ A display label changes what a person reads; it does not change the underlying B
 
 Standard alarm representations can offer **Create real field and Default Flowcards**; the generic sensor and custom alarm do not. For motion and contact, **Disable Zone Activity** appears when this option is enabled. See [Real fields and default Flow cards](AVD-Real-Fields-and-Flow-Cards).
 
+The field **Icon** selector is available for **Sensor (Default)** and **Alarm (Custom)**, not standard Boolean capabilities. Switching to a standard capability clears the field-icon selection. See [When each control is shown](AVD-Field-Configuration#when-each-control-is-shown).
+
 See the [complete Yes/No Show as reference](AVD-Show-As-Reference#yesno) for all currently bundled alarm and state capabilities and their minimum Homey versions.
 
 ## Example: window status

@@ -21,6 +21,8 @@ Unit and formatting options depend on the representation. A unit is a descriptio
 
 For **Sensor (Default)**, the checkbox is called **Create Default Flowcards** and uses an app-defined numeric capability, not a specific standard sensor. For a standard Show as type the real-field option can affect capability identity and Homey recognition; see [Real fields and default Flow cards](AVD-Real-Fields-and-Flow-Cards) before changing an existing field.
 
+The field **Icon** selector is available for **Sensor (Default)** with the checkbox either on or off. It is not shown for **Slider** or standard Number capabilities. Switching away from the default sensor clears its field-icon selection; see [When each control is shown](AVD-Field-Configuration#when-each-control-is-shown).
+
 The [complete Number Show as reference](AVD-Show-As-Reference#number) includes every current standard capability, such as fan speed, air-quality measurements, target humidity, and progress, with minimum Homey versions and writable status.
 
 ## Example: temperature and target

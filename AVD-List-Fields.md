@@ -20,6 +20,8 @@ See the [complete List Show as reference](AVD-Show-As-Reference#lists) for all c
 
 Standard Homey enum representations can offer **Create real field and Default Flowcards**. Picker, Ternary, and Custom list do not show that checkbox, but still work with the app's AVD List cards. See [Real fields and default Flow cards](AVD-Real-Fields-and-Flow-Cards).
 
+List fields do not have a field **Icon** selector. If Show as is still unset, the screen may show a checkbox even though the app falls back to an app-defined picker. Explicitly select Picker, Ternary, Custom list, or the intended standard capability to see the relevant settings. See [When each control is shown](AVD-Field-Configuration#when-each-control-is-shown).
+
 ## Create a custom list
 
 1. Open Device Capabilities **App Settings → Custom lists**.

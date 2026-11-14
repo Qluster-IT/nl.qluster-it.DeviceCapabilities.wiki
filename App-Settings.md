@@ -10,7 +10,11 @@ See [Templates and The Exchanger File](Templates-and-Exchanger) for a complete e
 
 ## Icons
 
-The app's icon settings let you manage icon names and choose from available icons or upload custom icons. AVD fields can then use available custom icons. The community topic notes that a changed icon may require a Device Capabilities app restart if it is already in use.
+**Custom Icons** manages the icon slots available to supported AVD fields: double-click a name to give it a description, use the upload button to replace a slot with an SVG, or use the search button to choose a default icon. The **Your virtual devices** section separately lets you select or upload an icon for an AVD itself where its editing controls are available.
+
+To use a field icon, open that AVD's **Repair/Maintenance** screen and choose **Icon** on a named field where the selector is offered. Managing an icon here does not make the selector available for every representation: for example, a Number **Sensor (Default)** offers it, whereas a standard temperature field does not. Some Button modes lose the selector when the real-field checkbox is enabled. See [When each control is shown](AVD-Field-Configuration#when-each-control-is-shown) for the full matrix.
+
+The app settings instruct you to restart Device Capabilities after changing an icon so the new image is applied. Changing a field's selected icon can also change its underlying capability, so review dependent Flows and tags before saving the field.
 
 ## Functions and expressions
 

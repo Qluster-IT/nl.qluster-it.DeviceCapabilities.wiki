@@ -23,7 +23,7 @@ An AVD is a virtual interface, not a physical sensor. Naming a field after a dev
 
 1. Open the AVD's repair screen, scroll to the desired field section, and choose its **Create** button.
 2. Enter a recognizable **Name**. Extra settings for that field appear after it is named.
-3. Set **Show as** and any relevant options, then choose **Save Device**.
+3. If the field offers **Show as**, select a representation and configure any relevant options, then choose **Save Device**.
 4. Return to the device and test. To reorder saved fields, use **Order Fields** in the repair screen.
 
 Choose names that make sense in Flow selectors, for example `Kitchen temperature`, not just `Value`. Several fields may share a type. Adding many at once takes longer; save and verify a few at a time.
@@ -36,11 +36,45 @@ Removing a field, changing its representation, or changing the device class can 
 
 The app combines its own choices with compatible standard capabilities from `homey-lib`. Your Homey version, language, and app version affect which choices and labels appear. See the [complete Show as reference](AVD-Show-As-Reference) for the current snapshot, capability IDs, UI components, and minimum Homey versions.
 
-Where shown, choose a field **Icon**. App icons and custom icons are managed through [App Settings](App-Settings). This is separate from the icon chosen for the whole AVD.
+Where shown, choose a field **Icon**. Available field icons are managed through [App Settings](App-Settings); the icon for the whole AVD is separate. The field selector is not offered for every Show as choice, and on some Buttons it disappears when the real-field option is enabled. See the table below.
 
 Some representations offer **Create real field and Default Flowcards**. For standard Show as types, this can expose the unsuffixed standard Homey capability, helping Homey recognize it and offer its default Flow cards. Repeated fields and certain temperature and Button modes have exceptions. The Number **Sensor (Default)** instead has **Create Default Flowcards** for an app-defined numeric capability; it does not become a specific standard sensor. Custom lists have AVD List cards without this checkbox.
 
 Homey's default cards differ from Device Capabilities' AVD-specific cards, such as **Set Text** and **Number set**. Changing the option can replace a capability and affect existing automations or history. Read [Real fields and default Flow cards](AVD-Real-Fields-and-Flow-Cards) before enabling it or changing a working field.
+
+### When each control is shown
+
+These are the current AVD repair-screen conditions, not settings that apply to every AVD at once. First create the field and enter a **Name**; its controls appear under that field. **Show as** is available for named Text, Number, Yes/No, Button, and List fields. Cameras and the legacy Status field have no Show as selector.
+
+| Field and Show as | Real/default Flowcards checkbox | Field Icon selector |
+| --- | --- | --- |
+| Text: **Sensor (Default)** | No | Yes |
+| Text: standard capability, such as Artist or Track | **Create real field and Default Flowcards** | No |
+| Number: **Sensor (Default)** | **Create Default Flowcards** | Yes, whether the checkbox is on or off |
+| Number: **Slider** or a standard capability | **Create real field and Default Flowcards** | No |
+| Yes/No: **Sensor (Default)** or **Alarm (Custom)** | No | Yes |
+| Yes/No: standard capability, such as Motion Alarm | **Create real field and Default Flowcards** | No |
+| Button: **Push Button (Default)** or **On/Off** | **Create real field and Default Flowcards**, when that Show as is explicitly selected | Yes only while the checkbox is off |
+| Button: **On/Off (Button Tab)** | No | Yes |
+| Button 1: **Indicator Only**, **Pushbutton and separate Indicator**, or **On/Off (Hidden)** | No | No |
+| Button: standard capability, such as Playing or Locked | **Create real field and Default Flowcards** | No, even when the checkbox is off |
+| List: **Picker (Default)**, **Ternary**, or **Custom list** | No | No |
+| List: standard capability, such as Thermostat mode | **Create real field and Default Flowcards** | No |
+| Camera | No | No |
+| Legacy Status field | No | Yes |
+
+For a Button with no Show as value selected yet, the checkbox is hidden and the Icon selector is shown. Select **Push Button (Default)** explicitly to show its checkbox. A List with an unset Show as value can display the checkbox even though the app falls back to its app-defined picker; select the intended representation explicitly before deciding whether the checkbox applies.
+
+The dedicated Status field is deprecated; use a regular Text field for new tile-status setups.
+
+For Number **Sensor (Default)**, the checkbox uses an app-defined numeric capability rather than turning the field into a standard temperature or power sensor. **Slider** is app-defined too, despite the broader checkbox label. Button 1 has additional tile modes; see [Button fields](AVD-Button-Fields). [Show as reference](AVD-Show-As-Reference) lists the available representations, which depend on field type, Homey version, and app version.
+
+### Before changing a working field
+
+- Switching to a representation without a field Icon clears the field's icon selection in the repair settings. On **Push Button (Default)** and **On/Off**, enabling the real-field checkbox also clears the field icon; disabling it later does not automatically restore the earlier choice. Choose an icon again if you return to a supported combination.
+- When a Show as choice no longer offers the real-field checkbox, the screen clears or resets that setting. If you switch back, check it again rather than assuming it stayed enabled.
+- Changing Show as, the checkbox, or a supported field icon can change the underlying capability. Before saving, note the existing configuration and dependent Flows, tags, Insights, and integrations; after saving, inspect and test them. Export a template first if you need a reference copy. Hidden fields may help retain some tag/Insights links, but do not guarantee lossless changes.
+- Field icon availability is separate from the whole-device icon. Missing a field Icon selector does not mean you cannot change the AVD's device icon through its supported settings.
 
 ## Tags, Insights, and hidden fields
 

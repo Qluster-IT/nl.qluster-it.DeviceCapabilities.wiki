@@ -4,7 +4,7 @@
 
 A Camera field presents an image on an AVD. It can obtain a snapshot from a URL accessible to Homey or receive an image token through a Flow. It is not a general-purpose live-video player.
 
-Camera fields have no Show as or real-field/default-Flowcards checkbox. Their image action is separate from the options described in [Real fields and default Flow cards](AVD-Real-Fields-and-Flow-Cards).
+Camera fields have no Show as selector, field Icon selector, or real-field/default-Flowcards checkbox. Their image action is separate from the options described in [Real fields and default Flow cards](AVD-Real-Fields-and-Flow-Cards).
 
 ![Illustration comparing AVD field types](AVD-Field-Types.svg)
 

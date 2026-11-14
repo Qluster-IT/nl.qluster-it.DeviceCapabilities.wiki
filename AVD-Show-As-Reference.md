@@ -12,6 +12,8 @@ Button 1 includes three extra app-defined tile options. Yes/No standard entries 
 
 For capability identity, duplicate fields, the per-type checkbox, and Homey default versus AVD-specific cards, see [Real fields and default Flow cards](AVD-Real-Fields-and-Flow-Cards).
 
+Choosing a Show as option also determines whether the real/default Flowcards checkbox and field Icon selector appear. See [When each control is shown](AVD-Field-Configuration#when-each-control-is-shown) before choosing a representation for an existing field.
+
 ## Text
 
 See [Text fields](AVD-Text-Fields).
