@@ -6,6 +6,7 @@
 - [Devices](Devices)
   - [Advanced Virtual Device](Devices-Advanced-Virtual-Device)
     - [Field configuration and reflection](AVD-Field-Configuration)
+    - [Show as reference](AVD-Show-As-Reference)
     - [Text fields](AVD-Text-Fields)
     - [Number fields](AVD-Number-Fields)
     - [Yes/No fields](AVD-Yes-No-Fields)

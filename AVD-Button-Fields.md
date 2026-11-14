@@ -16,9 +16,11 @@ A Button field can be a momentary command, an on/off control, or an indicator, d
 | A persistent switch | **On/Off** or **On/Off (Button Tab)** | The on/off value represents state and can be synchronized. |
 | A visual status | **Indicator Only** where offered | Treat the displayed state as feedback, not automatically as a real-device command. |
 | A command with separate indication | **Pushbutton and separate Indicator** where offered | Configure the command and indicator paths separately. |
-| A standard device control | A relevant option such as **Speaker Playing**, **Speaker Next**, **Lock**, or **Windowcoverings Closed** | Use the representation that matches the actual command/state and verify its cards. |
+| A standard device control | A relevant capability such as `speaker_playing`, `speaker_next`, `locked`, or `windowcoverings_closed` | Use the representation that matches the actual command/state and verify its cards. |
 
 The first Button field offers extra tile-oriented modes not offered for later buttons, including **Indicator Only**, **Pushbutton and separate Indicator**, and **On/Off (Hidden)**. Available controls and placement also depend on Homey.
+
+The [complete Button Show as reference](AVD-Show-As-Reference#buttons) lists the app-defined modes and all currently bundled settable Boolean capabilities, including their UI components and minimum Homey versions.
 
 ## Create and connect a button
 
@@ -44,7 +46,7 @@ For a single group button, first decide whether its state means **any light on**
 
 ## Example: media and room controls
 
-The [Living Room tutorial](https://community.homey.app/t/app-pro-advanced-virtual-device-device-capabilities-app-with-unique-text-status-indicator/68198) shows media, TV, Xbox, and curtain controls together. Create a **Speaker Next** or push button for a one-off next-track command, and a separate playing/on-off representation if a persistent playback state is needed. Add [Text](AVD-Text-Fields) fields for track information and a [Number](AVD-Number-Fields) field for volume.
+The [Living Room tutorial](https://community.homey.app/t/app-pro-advanced-virtual-device-device-capabilities-app-with-unique-text-status-indicator/68198) shows media, TV, Xbox, and curtain controls together. Create a `speaker_next` (**Next (media, speaker_next)** in English) or push button for a one-off next-track command, and a separate playing/on-off representation if a persistent playback state is needed. Add [Text](AVD-Text-Fields) fields for track information and a [Number](AVD-Number-Fields) field for volume.
 
 ## Non-clickable indicators
 

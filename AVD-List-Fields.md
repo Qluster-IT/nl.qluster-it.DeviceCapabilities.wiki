@@ -11,10 +11,12 @@ A List field represents one choice from a defined set, such as Home/Away or a th
 ## Create a List
 
 1. In the AVD repair screen choose **Create List** and enter a field name.
-2. Choose **Show as**. Options include **Picker (Default)**, **Ternary**, and representations for predefined Homey concepts such as **Home Alarm State**, **Thermostat mode**, **Vacuum cleaner state**, and **Window coverings state**.
+2. Choose **Show as**. App options include **Picker (Default)**, **Custom list**, and **Ternary**. Standard Homey choices include `homealarm_state`, `thermostat_mode`, `vacuumcleaner_state`, and `windowcoverings_state`; their displayed titles include the Homey component and ID.
 3. For Picker/Ternary where prompted, select a prefixed list; for a custom list, create it in the app settings first and select it in repair.
 4. Where available, decide whether to create default Flow cards, a tag, or hidden fields. **Only through flows** is offered for certain picker/custom-list configurations and prevents the picker from being set manually.
 5. Save, inspect the available choices in the device, and test setting each choice with the UI or the appropriate **Set List** Flow action.
+
+See the [complete List Show as reference](AVD-Show-As-Reference#lists) for all currently bundled enum capabilities, minimum Homey versions, and the built-in prefixed lists. The options and their display labels depend on Homey and app versions.
 
 ## Create a custom list
 

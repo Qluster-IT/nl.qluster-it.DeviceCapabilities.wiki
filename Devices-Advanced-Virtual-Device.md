@@ -36,6 +36,8 @@ The Homey listing describes fields as addable without a fixed count. The Homey c
 
 For settings shared by several field types, including **Show as**, **Create Tag**, **Create Insights**, **Create Hidden Fields**, **Reflect**, and **React**, see [Field configuration and reflection](AVD-Field-Configuration). These options are conditional: the settings screen only shows options relevant to the selected field and representation.
 
+The [Show as reference](AVD-Show-As-Reference) lists the app's custom choices and compatible Homey capabilities by field type and minimum version.
+
 For complete room-control, monitoring, and device-integration examples, see [AVD Examples](AVD-Examples).
 
 ### Names and capabilities

@@ -11,12 +11,14 @@ A Yes/No field represents a Boolean state, such as a contact being open, motion 
 ## Create a Yes/No field
 
 1. In the AVD repair screen choose **Create Yes/No Field** and name it, for example `Kitchen window`.
-2. Select **Show as**. The screen offers **Sensor (Default)**, **Alarm (Custom)**, **On/Off (Button Tab)**, and specific alarm types such as motion, contact, smoke, and water.
+2. Select **Show as**. The app supplies **Sensor (Default)** and **Alarm (Custom)**, plus compatible non-settable Boolean Homey capabilities such as motion, contact, smoke, and water alarms. For **On/Off (Button Tab)**, create a Button field instead.
 3. Where the selected representation offers them, set an icon, labels for true/false, default Flow cards, Insights, and other options. For motion/contact types the screen may offer **Disable Zone Activity**; make an intentional choice based on whether this virtual state should affect Homey's zone activity.
 4. Configure **Reflect → Devices** and the source property, or use a Flow with **Set Yes/No**. For a compatible writable property, React may also be offered.
 5. Add a tag if another Flow needs the state, save, then test both true and false.
 
 A display label changes what a person reads; it does not change the underlying Boolean meaning. Do not rely on an AVD copy of a safety alarm as the only warning or safety mechanism.
+
+See the [complete Yes/No Show as reference](AVD-Show-As-Reference#yesno) for all currently bundled alarm and state capabilities and their minimum Homey versions.
 
 ## Example: window status
 

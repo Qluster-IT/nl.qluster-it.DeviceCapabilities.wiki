@@ -14,12 +14,14 @@ Text fields hold words or formatted text: a song title, a message, the name of t
 
 1. Open the AVD's repair screen and choose **Create Text Field**.
 2. Enter a **Name**, such as `Room summary` or `Track`.
-3. Under **Show as**, use **Sensor (Default)** for general text. For media information, the repair screen also offers **Artist**, **Album**, and **Track** representations.
+3. Under **Show as**, use **Sensor (Default)** for general text. The standard media options are **Artist (media, speaker_artist)**, **Album (media, speaker_album)**, and **Track (media, speaker_track)** in English.
 4. For the default sensor you can choose a field icon. For applicable other representations, decide whether to create Homey's default Flow cards.
 5. Optionally select a source with **Reflect**, or leave it empty to set the value with a Flow. Enable **Create Tag** if another Flow needs the current text.
 6. Save, reopen the device, and test with a **Set Text** action. Select the desired action mode: **Nothing else** updates without executing AVD When cards; **Execute flowcards (When)** also executes them.
 
 Some configurations offer **Create Hidden Fields** when creating a tag. Read the trade-offs in [common field settings](AVD-Field-Configuration).
+
+See the [complete Text Show as options](AVD-Show-As-Reference#text), including capability IDs and version information. Labels are localized, and future library releases may add options.
 
 ## Example: tile summary
 

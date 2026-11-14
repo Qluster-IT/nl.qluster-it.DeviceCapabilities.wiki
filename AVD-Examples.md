@@ -21,8 +21,8 @@ The [original Living Room tutorial](https://community.homey.app/t/app-pro-advanc
 | Current track, artist, and album | Three [Text fields](AVD-Text-Fields), using the matching media representations | Player state → AVD |
 | Playback | A [Button](AVD-Button-Fields) using a suitable playing representation | AVD command → player; player state → AVD |
 | Previous/next | One-off media buttons | AVD press → player command |
-| Volume | [Number](AVD-Number-Fields), **Set Volume** where suitable | AVD command and player feedback |
-| Curtain positions | One Number field per curtain, **Window Coverings Position** where suitable | Individual command and position feedback |
+| Volume | [Number](AVD-Number-Fields), `volume_set` where suitable | AVD command and player feedback |
+| Curtain positions | One Number field per curtain, `windowcoverings_set` where suitable | Individual command and position feedback |
 | TV and console | Separate on/off-style Buttons | Commands and, if available, feedback |
 | Room summary | Regular Text field | Source or Flow → AVD tile |
 
@@ -88,7 +88,7 @@ The historical forum screenshots use an older status mechanism; adapt the idea t
 The [OpenDTU tutorial](https://community.homey.app/t/tutorial-pro-how-to-integrate-hoymiles-microinverters-via-opendtu-and-mqtt/126892) uses a solar-class AVD and MQTT-triggered Flows. It contains screenshots of its field setup and data paths.
 
 1. Identify which incoming topic represents current power and which represents cumulative production. Inspect the units supplied by your particular source.
-2. Create a Number field shown as **Power (Sensor)** for current power and another as **Energy (Sensor)** for accumulated energy. Set units to match the values actually sent.
+2. Create a Number field shown as `measure_power` for current power and another as `meter_power` for accumulated energy. Set units to match the values actually sent.
 3. Create an incoming-message trigger for each topic and **Set Number** on the matching AVD field. Use **Nothing else** when the action is only displaying data.
 4. Enable Insights for the series you want to inspect and check the values against the original system.
 

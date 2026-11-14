@@ -34,6 +34,8 @@ Removing a field, changing its representation, or changing the device class can 
 
 **Show as** determines the kind of Homey capability or control presented for the field. For example, a Number may look like a measurement or slider; a Button can be a push button or on/off control. Select the semantic type that matches the real value. The same field can appear differently across Homey clients and device classes.
 
+The app combines its own choices with compatible standard capabilities from `homey-lib`. Your Homey version, language, and app version affect which choices and labels appear. See the [complete Show as reference](AVD-Show-As-Reference) for the current snapshot, capability IDs, UI components, and minimum Homey versions.
+
 Where shown, choose a field **Icon**. App icons and custom icons are managed through [App Settings](App-Settings). This is separate from the icon chosen for the whole AVD.
 
 Some representations offer **Create Flow Cards**, which asks Homey to generate default cards for that capability. The app also supplies AVD-specific field cards, such as **Set Text** and **Number set**. Do not assume that generated default cards and AVD-specific cards are identical: save the field and check the available cards in your Homey version.
