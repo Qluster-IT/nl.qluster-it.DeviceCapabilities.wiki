@@ -6,10 +6,10 @@ Welcome to the community wiki for **Device Capabilities**, a Homey app that adds
 
 - [Overview](Overview) — what the app does and when to use it.
 - [Getting Started](Getting-Started) — install the app and create your first AVD.
-- [Devices](Devices) — browse the app's device types.
+- [Devices](Devices) — the app's AVD device and setup.
 - [Advanced Virtual Device](Devices-Advanced-Virtual-Device) — configure fields, status, icons, and live values.
 - [App Settings](App-Settings) — icons, templates, and app-level options.
-- [Flows](Flows) — index of the app's Flow-card documentation.
+- [Flows](Flows) — Flow-card groups and how to use them.
 - [Templates and The Exchanger File](Templates-and-Exchanger) — share and import AVDs and Flows.
 - [Use Cases](Use-Cases) — practical automation patterns.
 - [Troubleshooting](Troubleshooting) — common questions and checks.
@@ -36,4 +36,4 @@ For app questions, examples, and user support, use the [Device Capabilities comm
 
 ## Navigation
 
-See the [wiki sidebar](_Sidebar) for the full page index.
+See the [wiki sidebar](_Sidebar) for the full page list.

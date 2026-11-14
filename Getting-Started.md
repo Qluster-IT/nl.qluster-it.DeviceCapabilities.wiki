@@ -47,7 +47,7 @@ Before building a larger dashboard or importing a shared template:
 
 ## Next steps
 
-- [Devices index](Devices)
+- [Devices](Devices)
 - [Flow triggers](Flows-Triggers)
 - [Flow actions](Flows-Actions)
 - [Templates and The Exchanger File](Templates-and-Exchanger)

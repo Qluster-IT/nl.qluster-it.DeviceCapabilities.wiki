@@ -38,5 +38,5 @@ The app can integrate with Better Logic Library (BLL) and Chronograph for suppor
 
 - [Getting Started](Getting-Started)
 - [Advanced Virtual Device](Devices-Advanced-Virtual-Device)
-- [Flow-card index](Flows)
+- [Flows](Flows)
 - [Community and official references](References)
