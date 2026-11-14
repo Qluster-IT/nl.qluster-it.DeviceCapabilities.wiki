@@ -19,6 +19,8 @@ Use a Number field for a measurement, counter, calculated value, or numeric cont
 
 Unit and formatting options depend on the representation. A unit is a description, not a conversion: setting `kWh` does not turn a Wh input into kWh.
 
+For **Sensor (Default)**, the checkbox is called **Create Default Flowcards** and uses an app-defined numeric capability, not a specific standard sensor. For a standard Show as type the real-field option can affect capability identity and Homey recognition; see [Real fields and default Flow cards](AVD-Real-Fields-and-Flow-Cards) before changing an existing field.
+
 The [complete Number Show as reference](AVD-Show-As-Reference#number) includes every current standard capability, such as fan speed, air-quality measurements, target humidity, and progress, with minimum Homey versions and writable status.
 
 ## Example: temperature and target

@@ -7,6 +7,8 @@
   - [Advanced Virtual Device](Devices-Advanced-Virtual-Device)
     - [Field configuration and reflection](AVD-Field-Configuration)
     - [Show as reference](AVD-Show-As-Reference)
+    - [Real fields and default Flow cards](AVD-Real-Fields-and-Flow-Cards)
+    - [Reflection and React](AVD-Reflection-and-React)
     - [Text fields](AVD-Text-Fields)
     - [Number fields](AVD-Number-Fields)
     - [Yes/No fields](AVD-Yes-No-Fields)

@@ -22,6 +22,8 @@ The first Button field offers extra tile-oriented modes not offered for later bu
 
 The [complete Button Show as reference](AVD-Show-As-Reference#buttons) lists the app-defined modes and all currently bundled settable Boolean capabilities, including their UI components and minimum Homey versions.
 
+Some Button modes offer **Create real field and Default Flowcards**. Button 1 and later Buttons are handled differently for certain app-defined modes; selecting the option does not guarantee every Button has the same unsuffixed standard capability. See [Real fields and default Flow cards](AVD-Real-Fields-and-Flow-Cards).
+
 ## Create and connect a button
 
 1. In repair choose **Create Button**, enter a name, and choose the desired **Show as** behavior.

@@ -21,6 +21,8 @@ Text fields hold words or formatted text: a song title, a message, the name of t
 
 Some configurations offer **Create Hidden Fields** when creating a tag. Read the trade-offs in [common field settings](AVD-Field-Configuration).
 
+Standard media representations offer **Create real field and Default Flowcards**; the generic Text sensor does not. The option and its migration risks are explained in [Real fields and default Flow cards](AVD-Real-Fields-and-Flow-Cards).
+
 See the [complete Text Show as options](AVD-Show-As-Reference#text), including capability IDs and version information. Labels are localized, and future library releases may add options.
 
 ## Example: tile summary

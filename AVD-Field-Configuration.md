@@ -38,7 +38,9 @@ The app combines its own choices with compatible standard capabilities from `hom
 
 Where shown, choose a field **Icon**. App icons and custom icons are managed through [App Settings](App-Settings). This is separate from the icon chosen for the whole AVD.
 
-Some representations offer **Create Flow Cards**, which asks Homey to generate default cards for that capability. The app also supplies AVD-specific field cards, such as **Set Text** and **Number set**. Do not assume that generated default cards and AVD-specific cards are identical: save the field and check the available cards in your Homey version.
+Some representations offer **Create real field and Default Flowcards**. For standard Show as types, this can expose the unsuffixed standard Homey capability, helping Homey recognize it and offer its default Flow cards. Repeated fields and certain temperature and Button modes have exceptions. The Number **Sensor (Default)** instead has **Create Default Flowcards** for an app-defined numeric capability; it does not become a specific standard sensor. Custom lists have AVD List cards without this checkbox.
+
+Homey's default cards differ from Device Capabilities' AVD-specific cards, such as **Set Text** and **Number set**. Changing the option can replace a capability and affect existing automations or history. Read [Real fields and default Flow cards](AVD-Real-Fields-and-Flow-Cards) before enabling it or changing a working field.
 
 ## Tags, Insights, and hidden fields
 
@@ -89,6 +91,8 @@ A common two-way pattern is:
 **Nothing else** suppresses the explicit AVD When-card execution; it does not disable a field's separately configured React behavior. If a feedback Flow sets a field that also has React enabled, test whether it sends the value back to the real device and adjust the design if necessary.
 
 Test a change made from the AVD and a separate change made directly on the real device. They should converge without repeated commands. See [Flow Triggers](Flows-Triggers) and [Flow Actions](Flows-Actions).
+
+For detailed connection patterns, calculations, a two-light example, and loop troubleshooting, see [Reflection and React](AVD-Reflection-and-React).
 
 ## Related guides
 

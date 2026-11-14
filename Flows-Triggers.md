@@ -16,6 +16,8 @@ Most field triggers offer modes for **Set** and **Changed**. Use **Set** to reac
 
 These triggers only work for fields configured on the selected AVD. If the field is missing from autocomplete, add and save it in the device's repair settings first.
 
+Homey's default capability triggers are separate from these AVD-specific triggers. A reflected update can execute an AVD field trigger, and a field value change may also affect a Homey default trigger. See [Real fields and default Flow cards](AVD-Real-Fields-and-Flow-Cards) and [Reflection and React](AVD-Reflection-and-React) when diagnosing duplicate Flows.
+
 **Deprecated:** the dedicated **Status set** trigger is a legacy card. For new configurations, use a regular Text field for tile text and trigger from **Text set**.
 
 ## Device capability listener

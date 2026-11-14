@@ -18,6 +18,8 @@ A List field represents one choice from a defined set, such as Home/Away or a th
 
 See the [complete List Show as reference](AVD-Show-As-Reference#lists) for all currently bundled enum capabilities, minimum Homey versions, and the built-in prefixed lists. The options and their display labels depend on Homey and app versions.
 
+Standard Homey enum representations can offer **Create real field and Default Flowcards**. Picker, Ternary, and Custom list do not show that checkbox, but still work with the app's AVD List cards. See [Real fields and default Flow cards](AVD-Real-Fields-and-Flow-Cards).
+
 ## Create a custom list
 
 1. Open Device Capabilities **App Settings → Custom lists**.

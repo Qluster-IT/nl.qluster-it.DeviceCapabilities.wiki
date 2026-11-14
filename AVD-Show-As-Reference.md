@@ -10,6 +10,8 @@ For standard entries, the app displays the localized capability title followed b
 
 Button 1 includes three extra app-defined tile options. Yes/No standard entries are restricted to non-settable Boolean capabilities; Buttons use settable Boolean capabilities. Number, Text, and List include matching library capabilities regardless of settable status. A field does not connect to a physical device by choosing a representation. See [field configuration](AVD-Field-Configuration) for reflection, React, and Flows.
 
+For capability identity, duplicate fields, the per-type checkbox, and Homey default versus AVD-specific cards, see [Real fields and default Flow cards](AVD-Real-Fields-and-Flow-Cards).
+
 ## Text
 
 See [Text fields](AVD-Text-Fields).

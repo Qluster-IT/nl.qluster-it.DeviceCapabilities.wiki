@@ -18,6 +18,8 @@ A Yes/No field represents a Boolean state, such as a contact being open, motion 
 
 A display label changes what a person reads; it does not change the underlying Boolean meaning. Do not rely on an AVD copy of a safety alarm as the only warning or safety mechanism.
 
+Standard alarm representations can offer **Create real field and Default Flowcards**; the generic sensor and custom alarm do not. For motion and contact, **Disable Zone Activity** appears when this option is enabled. See [Real fields and default Flow cards](AVD-Real-Fields-and-Flow-Cards).
+
 See the [complete Yes/No Show as reference](AVD-Show-As-Reference#yesno) for all currently bundled alarm and state capabilities and their minimum Homey versions.
 
 ## Example: window status

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="340" viewBox="0 0 960 340" role="img" aria-labelledby="title desc">
+  <title id="title">Real field and default Flow cards</title>
+  <desc id="desc">An AVD field can expose a standard Homey capability when the option is available and selected, while Device Capabilities field actions remain a separate way to work with it. A real device still needs a connection.</desc>
+  <rect width="960" height="340" rx="18" fill="#f3f6fa"/>
+  <g font-family="Arial, sans-serif" fill="#172b4d">
+    <text x="32" y="40" font-size="24" font-weight="bold">One AVD field, two kinds of Flow cards</text>
+    <rect x="30" y="83" width="235" height="150" rx="12" fill="#fff" stroke="#2864be" stroke-width="2"/>
+    <text x="49" y="117" font-size="20" font-weight="bold">AVD field</text>
+    <text x="49" y="147" font-size="15">Choose Show as</text>
+    <text x="49" y="171" font-size="15">and, where offered,</text>
+    <text x="49" y="195" font-size="15">enable a real field.</text>
+    <rect x="340" y="70" width="275" height="78" rx="12" fill="#fff" stroke="#248758" stroke-width="2"/>
+    <text x="358" y="101" font-size="17" font-weight="bold">Homey default cards</text>
+    <text x="358" y="126" font-size="14">Depend on capability and Homey</text>
+    <rect x="340" y="178" width="275" height="78" rx="12" fill="#fff" stroke="#8050ad" stroke-width="2"/>
+    <text x="358" y="209" font-size="17" font-weight="bold">AVD-specific cards</text>
+    <text x="358" y="234" font-size="14">Set or react to a named AVD field</text>
+    <path d="M265 134h54V109h21 M265 183h54v34h21" fill="none" stroke="#2864be" stroke-width="3"/>
+    <rect x="685" y="116" width="245" height="106" rx="12" fill="#fff" stroke="#be7028" stroke-width="2"/>
+    <text x="704" y="148" font-size="17" font-weight="bold">Physical device</text>
+    <text x="704" y="174" font-size="14">Needs Reflect/React</text>
+    <text x="704" y="196" font-size="14">or a separate Flow</text>
+    <text x="35" y="292" font-size="14">Illustration only. Options and recognition depend on field type, capability and Homey version.</text>
+    <text x="35" y="316" font-size="14">Custom lists use their own AVD cards; default cards may also react to value changes.</text>
+  </g>
+</svg>

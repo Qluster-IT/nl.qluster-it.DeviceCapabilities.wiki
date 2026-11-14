@@ -118,6 +118,17 @@ The [picker request topic](https://community.homey.app/t/request-custom-picker-f
 
 Create your own list in **App Settings → Custom lists**, add stable IDs and readable titles, and choose it in a List field. Map each selection to its intended Flow actions. If the underlying device uses different option identifiers, translate explicitly. For three-button ternary representations, check which predefined lists are available. See [List fields](AVD-List-Fields).
 
+## 9. Solar azimuth sensor
+
+The [community azimuth example](https://community.homey.app/t/create-a-new-device-by-extracting-information-from-another-device/133634/7) demonstrates a generic Number sensor populated from a Sun Events Flow, with screenshots of the Flow, tile, and Insights. The current checkbox for **Sensor (Default)** is called **Create Default Flowcards**. For a current step-by-step adaptation, see [Real fields and default Flow cards](AVD-Real-Fields-and-Flow-Cards#example-a-generic-azimuth-sensor).
+
+## 10. Two lights or several relays
+
+- The [two dimmable lights example](https://community.homey.app/t/share-your-device-advanced-virtual-devices-from-device-capabilities/68676/46) groups on/off and dimming while preserving individual controls. Decide explicitly how to calculate a group state and deal with different brightness values.
+- A [relay discussion](https://community.homey.app/t/new-zooz-app-and-zen17-universal-relay/99861/9) proposes separate buttons mapped to individual relay properties. It is a theoretical suggestion; first verify the properties are exposed and writable.
+
+See [Reflection and React](AVD-Reflection-and-React) for detailed adaptations and a warning about combining direct React with duplicate command Flows.
+
 ## Before using a community project
 
 - Review dependencies, permissions, source availability, and compatibility with your devices.
