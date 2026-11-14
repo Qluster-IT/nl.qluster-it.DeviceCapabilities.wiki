@@ -89,24 +89,44 @@ See [Triggers](Flows-Triggers), [Conditions](Flows-Conditions), and [Actions](Fl
 
 Use the AVD's repair screen to open **Share Your Device** and create a TEF. Depending on the export options, the file can include the AVD, icons, and associated Flows. A template can be selected while adding a device or imported through the app settings/repair workflows. Read [Templates and The Exchanger File](Templates-and-Exchanger) before importing.
 
-## Advanced API examples
+## Advanced HomeyScript API examples
 
-The AVD discussion includes examples for updating a field through the Device Capabilities app API:
+These examples use the current `homey-api` syntax in a **new HomeyScript**. Install HomeyScript, create a script, and replace `My AVD` with the exact name or lowercase UUID of your AVD. Replace `number1` with the ID of an existing Number field on that device. Use a unique device name, or a UUID if names are duplicated.
+
+Set the Number field:
 
 ```js
 const dcApp = await Homey.apps.getApp({ id: 'nl.qluster-it.DeviceCapabilities' });
 
-await dcApp.apiPost('setvalue', {
-  device: 'Day-Amount',
-  field: 'number1',
-  value: 21,
+const result = await dcApp.post({
+  path: '/setvalue',
+  body: {
+    device: 'My AVD',
+    field: 'number1',
+    value: 21,
+  },
 });
 
-await dcApp.apiPost('setfieldname', {
-  device: 'Day-Amount',
-  field: 'number1',
-  name: 'Day-More',
-});
+if (result !== true) throw new Error(`Setting the field failed: ${result}`);
 ```
 
-These are advanced examples from the community discussion, not a substitute for the Flow-card UI. Device and field identifiers must match the target AVD. Review the [AVD forum topic](https://community.homey.app/t/app-pro-advanced-virtual-device-device-capabilities-app-with-unique-text-status-indicator/68198) and test changes on a non-critical device before using API calls in an automation.
+In a separate script, change the field's displayed title:
+
+```js
+const dcApp = await Homey.apps.getApp({ id: 'nl.qluster-it.DeviceCapabilities' });
+
+const result = await dcApp.post({
+  path: '/setfieldname',
+  body: {
+    device: 'My AVD',
+    field: 'number1',
+    name: 'New field title',
+  },
+});
+
+if (result !== true) throw new Error(`Renaming the field failed: ${result}`);
+```
+
+The value must match the selected field's type. `/setvalue` updates the field and explicitly triggers its AVD-specific When card; it does not offer the Set field Flow action's **Nothing else** mode. `/setfieldname` changes the capability's displayed title, not the AVD's name; verify the result in the device UI even if the request returns `true`. A missing device can return `Device not found.` rather than throwing, so the examples check the response.
+
+Older forum posts may use `apiPost(path, body)`. The current app object uses `post({ path, body })`; older scripts can remain on the old API until migrated. See the [HomeyScript migration guide](https://athombv.github.io/com.athom.homeyscript/tutorial-migrate.html) and [Homey Web API App reference](https://athombv.github.io/node-homey-api/HomeyAPIV3Local.ManagerApps.App.html#post). Test scripts on a non-critical AVD before using them in an automation.
