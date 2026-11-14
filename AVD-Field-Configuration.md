@@ -65,6 +65,8 @@ Some types also offer sources from optional apps such as Better Logic Library or
 
 Where shown, **BLL expression** can format a value. The UI describes the variables available for that particular source, such as `$value` and `$values`. Multiple reflected Text values can use the screen's example `$values.join(',')` as a calculation. Better Logic Library is required for its expressions. Test with actual input types and decide how to handle missing values.
 
+For reusable calculations in new setups, prefer BLL coding, expressions, and Functions over the deprecated legacy Functions in Device Capabilities app settings. Existing legacy functions should not be removed until all dependent Flows have been migrated and tested; see [App Settings](App-Settings).
+
 **Exclude (seconds)** can exclude a source value once it is older than the chosen number of seconds. This is useful for a source that is expected to report frequently but may stop reporting. A perfectly valid battery sensor may update only when its value changes or at a long interval: an aggressively short cutoff can exclude it even when it works. Leave the setting unset unless exclusion is wanted, and choose a threshold based on how that specific device reports.
 
 ## React to field changes
@@ -81,6 +83,8 @@ A common two-way pattern is:
 2. **Feedback:** real device state changes → AVD Set field action.
 3. On the feedback action, select **Nothing else** if it should update the display without executing AVD When cards again. Choose **Execute flowcards (When)** only when downstream field-triggered Flows should run.
 4. Where the trigger offers it, distinguish **set** from **changed**: set can run for repeated identical values; changed runs when the value changes.
+
+**Nothing else** suppresses the explicit AVD When-card execution; it does not disable a field's separately configured React behavior. If a feedback Flow sets a field that also has React enabled, test whether it sends the value back to the real device and adjust the design if necessary.
 
 Test a change made from the AVD and a separate change made directly on the real device. They should converge without repeated commands. See [Flow Triggers](Flows-Triggers) and [Flow Actions](Flows-Actions).
 

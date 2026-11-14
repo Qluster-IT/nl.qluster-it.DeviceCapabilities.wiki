@@ -36,6 +36,8 @@ The Homey listing describes fields as addable without a fixed count. The Homey c
 
 For settings shared by several field types, including **Show as**, **Create Tag**, **Create Insights**, **Create Hidden Fields**, **Reflect**, and **React**, see [Field configuration and reflection](AVD-Field-Configuration). These options are conditional: the settings screen only shows options relevant to the selected field and representation.
 
+For complete room-control, monitoring, and device-integration examples, see [AVD Examples](AVD-Examples).
+
 ### Names and capabilities
 
 Give each field a clear name. The name is used to identify the field in the device UI and Flow-card selectors. Only configured fields are available to their corresponding field actions and triggers. If a Flow cannot find a field, check that it has been added and saved in the repair screen.

@@ -40,7 +40,7 @@ Select an AVD and configured field, then set the appropriate value:
 - **Set List** by selecting an option, or by supplying text where supported
 - **Set Camera Image**
 
-The field must exist in the device's repair settings. In the action's final option, **Nothing else** updates the field without executing its AVD When cards; **Execute flowcards (When)** also executes the matching field triggers. Choose deliberately to avoid unwanted feedback loops.
+The field must exist in the device's repair settings. In the action's final option, **Nothing else** updates the field without executing its AVD When cards; **Execute flowcards (When)** also executes the matching field triggers. A separately configured React connection can still set the underlying device property even with **Nothing else**. Choose deliberately to avoid unwanted feedback loops.
 
 ## Deprecated: dedicated AVD Status actions
 
@@ -50,7 +50,7 @@ Use the legacy actions only to maintain existing AVDs that already depend on the
 
 ## Expressions
 
-The app provides expression-related actions for setting an AVD field and an **Execute Expression** utility action. The BLL expression action requires Better Logic Library. Keep expression logic simple, document any custom function it depends on, and test with known inputs.
+For new expression-based setups, prefer **Better Logic Library (BLL) coding, expressions, and Functions** in supported fields and actions. The old Functions in Device Capabilities app settings are deprecated; preserve them while existing Flows still depend on them, and migrate carefully as described in [App Settings](App-Settings). BLL-based features require the Better Logic Library app, but basic AVDs and ordinary Flow cards do not.
 
 ## Rename and warning actions
 

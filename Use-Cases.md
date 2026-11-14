@@ -29,6 +29,8 @@ Build an AVD with buttons for media or lighting, text fields for track/artist in
 
 The AVD forum tutorial demonstrates combining music controls, media information, multiple curtains, and TV/Xbox buttons on a single Living Room device.
 
+For a complete walkthrough and more community-inspired examples, see [AVD Examples](AVD-Examples) and the [individual field guides](Devices-Advanced-Virtual-Device).
+
 ## 4. Display a compact multi-value status
 
 Use an AVD to display values that would otherwise occupy several dashboard tiles. Create an appropriate number or text field, then update it from real-device capabilities. For textual tile status, use a Text field rather than the deprecated dedicated Status field. Where the app's reflection/calculation configuration is available, aggregate multiple numeric sources (for example, mean or maximum) and format the resulting value.
@@ -62,3 +64,4 @@ The linked [Public Announcement tutorial](https://community.homey.app/t/tutorial
 - [Advanced Virtual Device tutorial](https://community.homey.app/t/app-pro-advanced-virtual-device-device-capabilities-app-with-unique-text-status-indicator/68198)
 - [AVD template with Flow example](https://community.homey.app/t/advanced-virtual-device-share-your-device/68676/3)
 - [Device Capabilities support topic](https://community.homey.app/t/app-pro-device-capabilities-enhance-the-capabilities-of-devices/43287)
+- [AVD example gallery](AVD-Examples)

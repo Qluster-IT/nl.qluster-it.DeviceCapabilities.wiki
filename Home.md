@@ -7,7 +7,8 @@ Welcome to the community wiki for **Device Capabilities**, a Homey app that adds
 - [Overview](Overview) — what the app does and when to use it.
 - [Getting Started](Getting-Started) — install the app and create your first AVD.
 - [Devices](Devices) — the app's AVD device and setup.
-- [Advanced Virtual Device](Devices-Advanced-Virtual-Device) — configure fields, status, icons, and live values.
+- [Advanced Virtual Device](Devices-Advanced-Virtual-Device) — configure fields, status, icons, and live values, with separate guides for each field type.
+- [AVD Examples](AVD-Examples) — step-by-step designs inspired by community projects.
 - [App Settings](App-Settings) — icons, templates, and app-level options.
 - [Flows](Flows) — Flow-card groups and how to use them.
 - [Templates and The Exchanger File](Templates-and-Exchanger) — share and import AVDs and Flows.
@@ -24,7 +25,7 @@ Device Capabilities has three closely related parts:
 2. **Advanced Virtual Devices** that you configure with the fields and controls you need, then connect to real devices with Flows.
 3. **The Flow Exchange(r)**, which helps users export, share, and import Flows and AVD templates using a **TEF** (The Exchanger File).
 
-An AVD is a virtual Homey device, not an automatic binding to the real devices it represents. Build Flows to send commands to real devices and, where needed, reflect their current state back to the AVD.
+An AVD is a virtual Homey device, not an automatic binding to the real devices it represents. Use Flows or configure supported Reflect/React connections to send commands and show real-device state.
 
 ## Compatibility and support
 

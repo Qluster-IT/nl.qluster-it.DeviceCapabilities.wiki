@@ -27,6 +27,8 @@ A List field represents one choice from a defined set, such as Home/Away or a th
 
 Changing or deleting a custom list can disrupt AVDs and Flows that depend on it. Keep IDs stable, check affected Flows before editing, and test existing selections afterward. See [App Settings](App-Settings).
 
+The [community picker topic](https://community.homey.app/t/request-custom-picker-for-advanced-virtual-devices-from-the-device-capabilities-app/79440) contains examples of requested built-in pickers, including open/stop/close and appliance states. A ternary representation has exactly three buttons; use a picker or custom list when your choices do not fit that layout. Your locally created custom list does not require waiting for a built-in picker to be added.
+
 ## Example: house mode selector
 
 1. Create the custom `House mode` list above, then add a List field called `Mode` to an AVD and select that list.
