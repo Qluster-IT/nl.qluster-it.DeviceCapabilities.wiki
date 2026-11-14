@@ -1,0 +1,58 @@
+# AVD Buttons
+
+[Back to Advanced Virtual Device](Devices-Advanced-Virtual-Device) · [Common field settings](AVD-Field-Configuration)
+
+A Button field can be a momentary command, an on/off control, or an indicator, depending on **Show as**. A button can trigger a Flow, or a compatible reflected writable property can use React. Creating the button alone does not operate a real device.
+
+![Illustration of the command path and state-feedback path](AVD-Control-and-Reflection.svg)
+
+*Illustration, not a Homey screenshot.*
+
+## Pick a button behavior
+
+| What you want | Starting point | Important distinction |
+| --- | --- | --- |
+| A one-off command | **Push Button (Default)** | A press is an event, not necessarily a lasting state. |
+| A persistent switch | **On/Off** or **On/Off (Button Tab)** | The on/off value represents state and can be synchronized. |
+| A visual status | **Indicator Only** where offered | Treat the displayed state as feedback, not automatically as a real-device command. |
+| A command with separate indication | **Pushbutton and separate Indicator** where offered | Configure the command and indicator paths separately. |
+| A standard device control | A relevant option such as **Speaker Playing**, **Speaker Next**, **Lock**, or **Windowcoverings Closed** | Use the representation that matches the actual command/state and verify its cards. |
+
+The first Button field offers extra tile-oriented modes not offered for later buttons, including **Indicator Only**, **Pushbutton and separate Indicator**, and **On/Off (Hidden)**. Available controls and placement also depend on Homey.
+
+## Create and connect a button
+
+1. In repair choose **Create Button**, enter a name, and choose the desired **Show as** behavior.
+2. Where offered, choose a field icon and whether to create Homey's default capability Flow cards.
+3. Save. Create an AVD **Button pushed** trigger for this field and connect the appropriate real-device action. For persistent controls, choose the trigger's set/changed and value options intentionally.
+4. If the real device can also be operated elsewhere, add a separate feedback Flow that updates the button or use compatible reflection.
+5. In a feedback **Set Button** action, choose **Nothing else** if the state update should not execute button When cards. Test on, off, repeated presses, and direct changes on the real device.
+
+Where **Reflect** and **React** are offered, a suitable writable property may provide a direct connection instead of a command Flow. Avoid configuring both mechanisms to issue the same command unless that is intentional.
+
+## Example: one tile for several lights
+
+The [shared three-light AVD example](https://community.homey.app/t/share-your-device-advanced-virtual-devices-from-device-capabilities/68676/3) combines buttons and associated Flows. To build a similar layout:
+
+1. Create an AVD and add one named on/off-style button per light.
+2. For each button, create separate on and off command paths to its corresponding light, using the button state/trigger options offered by Homey.
+3. Add feedback from each light's actual state to the matching AVD button, with **Nothing else** for the feedback Set Button actions.
+4. Turn a light on from the AVD, then turn it off using its physical control or own Homey tile. Verify that the indicator follows in both cases.
+5. Review the shared example's template and screenshots for layout ideas; remap its devices and Flows if importing rather than assuming they match yours.
+
+For a single group button, first decide whether its state means **any light on** or **all lights on**. Use an appropriate aggregate [Yes/No](AVD-Yes-No-Fields) reflection or explicit Flow logic; one light's state is not necessarily the group's state.
+
+## Example: media and room controls
+
+The [Living Room tutorial](https://community.homey.app/t/app-pro-advanced-virtual-device-device-capabilities-app-with-unique-text-status-indicator/68198) shows media, TV, Xbox, and curtain controls together. Create a **Speaker Next** or push button for a one-off next-track command, and a separate playing/on-off representation if a persistent playback state is needed. Add [Text](AVD-Text-Fields) fields for track information and a [Number](AVD-Number-Fields) field for volume.
+
+## Non-clickable indicators
+
+Some button representations offer **Non-Clickable**. The repair screen says to restart the Device Capabilities app after changing this setting. Where offered, **Checked** determines the light/dark appearance of a non-clickable button. Verify the resulting appearance in your Homey client; do not use a disabled control as the only means of operating a critical device.
+
+## Troubleshooting
+
+- **Button does nothing:** Confirm its Flow is enabled, listens to the right field and state, and has an actual device action; or check the selected writable React property.
+- **Indicator does not follow the real device:** Add a feedback Flow or supported reflection; a command is not proof of the physical device's final state.
+- **Repeated toggling:** Check set-versus-changed trigger mode, feedback action mode, and whether both React and a command Flow are active.
+- **Expected option is missing:** Check whether it is available only on the first Button or on a different representation.

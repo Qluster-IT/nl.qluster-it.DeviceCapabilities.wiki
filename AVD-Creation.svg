@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="250" viewBox="0 0 960 250" role="img" aria-labelledby="title desc">
+  <title id="title">Create and configure an Advanced Virtual Device</title>
+  <desc id="desc">Add an AVD, choose an empty device or template, configure fields in repair, and connect fields to sources and Flows.</desc>
+  <rect width="960" height="250" rx="18" fill="#f3f6fa"/>
+  <text x="35" y="40" font-family="Arial, sans-serif" font-size="24" font-weight="bold" fill="#172b4d">From idea to a working AVD</text>
+  <g font-family="Arial, sans-serif" fill="#172b4d">
+    <rect x="30" y="72" width="200" height="115" rx="12" fill="#fff" stroke="#2864be" stroke-width="2"/>
+    <text x="48" y="103" font-size="18" font-weight="bold">1. Add device</text>
+    <text x="48" y="132" font-size="15">Device Capabilities</text>
+    <text x="48" y="154" font-size="15">Advanced Virtual Device</text>
+    <rect x="265" y="72" width="200" height="115" rx="12" fill="#fff" stroke="#2864be" stroke-width="2"/>
+    <text x="283" y="103" font-size="18" font-weight="bold">2. Choose a start</text>
+    <text x="283" y="132" font-size="15">Empty, template, or TEF</text>
+    <text x="283" y="154" font-size="15">Name and icon</text>
+    <rect x="500" y="72" width="200" height="115" rx="12" fill="#fff" stroke="#2864be" stroke-width="2"/>
+    <text x="518" y="103" font-size="18" font-weight="bold">3. Repair/settings</text>
+    <text x="518" y="132" font-size="15">Add and name fields</text>
+    <text x="518" y="154" font-size="15">Configure and save</text>
+    <rect x="735" y="72" width="195" height="115" rx="12" fill="#fff" stroke="#2864be" stroke-width="2"/>
+    <text x="753" y="103" font-size="18" font-weight="bold">4. Connect</text>
+    <text x="753" y="132" font-size="15">Flows or reflection</text>
+    <text x="753" y="154" font-size="15">Test and refine</text>
+    <path d="M230 130h29m206 0h29m206 0h29" fill="none" stroke="#2864be" stroke-width="3"/>
+    <path d="M251 124l8 6-8 6m235-12l8 6-8 6m235-12l8 6-8 6" fill="none" stroke="#2864be" stroke-width="3"/>
+    <text x="35" y="222" font-size="14">Illustration only; the Homey interface may look different.</text>
+  </g>
+</svg>

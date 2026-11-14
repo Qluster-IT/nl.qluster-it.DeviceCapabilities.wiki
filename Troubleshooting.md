@@ -11,7 +11,7 @@
 
 An AVD only changes when a Flow, reflection, API call, or other app behavior writes its field. Add or repair a Flow that mirrors the real device's state to the AVD. If both directions are automated, test for feedback loops.
 
-If the field is selected as the tile's status indicator, verify that the selection was made in the Homey mobile device settings and that the status action is updating the correct field. The status action includes an option to refresh the mobile display.
+For new setups, use a regular Text field as the tile's status indicator and update it with **Set Text**. Verify that the Text field is selected in the Homey mobile device settings. The dedicated Status field and its status actions are deprecated; if maintaining an existing AVD that uses them, verify that the legacy action targets the correct field.
 
 ## A capability listener does not fire
 

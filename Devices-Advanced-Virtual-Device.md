@@ -2,12 +2,21 @@
 
 An **Advanced Virtual Device (AVD)** is a configurable virtual Homey device. Use its fields to represent useful information or controls, then connect them to real devices with Flows. The AVD driver is the only device type currently listed for Device Capabilities.
 
+> **Deprecated for new setups:** Do not use the dedicated **Status** field and its special status-indicator Flow cards for new AVDs. Use a regular **Text** field instead, select that Text field as the tile's status indicator in the Homey mobile device settings, and update it with **Set Text**. The dedicated Status field/cards are documented below only for existing AVDs.
+
 ## Create one
 
-1. Add a device in Homey and select the Device Capabilities virtual-device driver.
-2. Choose an icon or a template if you want to start from an existing design.
-3. Name the device and place it in a Homey zone.
-4. Open the device's **Repair/Settings** screen to configure its fields and behavior.
+1. In Homey, choose **Add device**, select **Device Capabilities**, and select the Advanced Virtual Device.
+2. Choose **Creating an empty AVD**, **Selecting from a Template**, or **Importing a TEF**. An empty AVD is the best starting point when following the field guides below. For an imported template, review its dependencies and map any included Flows as explained in [Templates and The Exchanger File](Templates-and-Exchanger).
+3. For an empty AVD, enter a name and choose a built-in icon or upload an SVG device icon. Finish pairing and assign the device to a zone.
+4. Open the device's **Repair/Maintenance** screen. This is the AVD's configuration screen; Homey's ordinary device settings are also used for options such as choosing a tile status indicator.
+5. Add one or two fields, name them, configure them, and save. Return to the device to check the result before adding the rest.
+
+![Illustration of the AVD creation and configuration workflow](AVD-Creation.svg)
+
+*Illustration: the configuration workflow, not an actual Homey screenshot. The [original Living Room tutorial](https://community.homey.app/t/app-pro-advanced-virtual-device-device-capabilities-app-with-unique-text-status-indicator/68198) shows the process in Homey; its older screenshots and status-field instructions may differ from the current interface.*
+
+The repair screen warns that enabling many fields at once may take time. Changes to a device class or field's representation can affect Homey capabilities and existing Flows. Review dependent Flows and tags before modifying an established AVD; export a template first if you need a reference copy.
 
 ## Configure fields
 
@@ -15,15 +24,17 @@ The repair screen lets you name and configure fields, order them, and choose ico
 
 | Field | Typical use |
 | --- | --- |
-| **Text** | Labels, messages, names, or formatted information. |
-| **Number** | Measurements, counters, percentages, and numeric controls. |
-| **Yes/No** | Boolean state, such as open/closed or active/inactive. |
-| **Button** | A control that a Flow can treat as a button press or persistent indicator. |
-| **List** | A selectable value from a configured set of choices. |
-| **Camera** | A camera image field that can be updated by a Flow. |
-| **Status** | Text (and optionally a number) intended for the device tile's status indicator. |
+| [**Text**](AVD-Text-Fields) | Labels, messages, track information, or tile text. |
+| [**Number**](AVD-Number-Fields) | Measurements, counters, percentages, and numeric controls. |
+| [**Yes/No**](AVD-Yes-No-Fields) | Boolean state, such as open/closed or active/inactive. |
+| [**Button**](AVD-Button-Fields) | A control that a Flow can treat as a button press or persistent indicator. |
+| [**List**](AVD-List-Fields) | A selectable value from a configured set of choices. |
+| [**Camera**](AVD-Camera-Fields) | An image from a URL or an image token supplied by a Flow. |
+| **Status** | **Deprecated.** Legacy text (and optional number) for the tile. Use a regular Text field instead. |
 
 The Homey listing describes fields as addable without a fixed count. The Homey client may display different field types in different places.
+
+For settings shared by several field types, including **Show as**, **Create Tag**, **Create Insights**, **Create Hidden Fields**, **Reflect**, and **React**, see [Field configuration and reflection](AVD-Field-Configuration). These options are conditional: the settings screen only shows options relevant to the selected field and representation.
 
 ### Names and capabilities
 
@@ -37,21 +48,23 @@ Choose a device class that matches how you intend to use the AVD. Changing the c
 
 Use the field-order controls to arrange fields after they have been saved. The app supports choosing app-provided and custom icons; custom icons can also be managed from [App Settings](App-Settings). If you change an icon that is already in use and the change is not immediately visible, restart the Device Capabilities app and check again.
 
-## Status indicator and tile controls
+## Tile status and controls
 
-An AVD can display a textual status on its device tile. Configure a status field and select it as the status indicator from the device settings in the Homey mobile app. The **Set Status** action can set the text; **Set Status with Number** can set text and a numeric value together.
+To show text on an AVD tile, configure a regular **Text** field and select that field as the tile's status indicator in the Homey mobile device settings. Update it with the **Set Text** action. This is the recommended approach for new AVDs.
 
-An AVD button can also be used as a tile control. A Flow can set its light/dark state as a status, so the button can act as a control while continuing to indicate the state of the system it represents. The app also allows the device-tile button to be hidden from the device itself when that is preferable.
+The dedicated **Status** field, **Set Status** / **Set Status with Number** actions, and **Status set** trigger are deprecated legacy options. Keep them only when maintaining an existing AVD that already depends on them; use a Text field and the **Text set** trigger for new or revised setups.
+
+An AVD button can also be used as a tile control. A Flow can set its light/dark state, so the button can act as a control while continuing to indicate the state of the system it represents. The app also allows the device-tile button to be hidden from the device itself when that is preferable.
 
 ## Reflect values from other sources
 
-Where the repair screen offers a **Reflect** source, you can configure a field to update from a selected device property or supported app source instead of writing a periodic polling Flow. Multiple device properties can be selected for supported fields. The UI offers calculations such as sum, mean, median, minimum, and maximum; BLL expressions are available when Better Logic Library is installed.
+Where the repair screen offers a **Reflect** source, you can configure a field to update from a selected device property or supported app source instead of writing a periodic polling Flow. Multiple device properties can be selected for supported fields. Available calculations depend on field type: numeric fields offer sum, mean, median, minimum, and maximum; Boolean fields offer any/all variants. BLL expressions require Better Logic Library.
 
-Reflection is useful for combining values or showing them on a single AVD. Validate that the source property has the expected type and that any formatting, unit, or calculation matches the displayed value. Optional integrations do not make basic AVD operation unavailable.
+Some writable reflected device properties can also be configured with **React** to send field changes back to those properties. This is an alternative to creating a command Flow, not a requirement. See [Field configuration and reflection](AVD-Field-Configuration) for setup, limitations, and loop prevention. Basic AVD operation does not require Better Logic Library or Chronograph.
 
 ## Connect the AVD to devices
 
-The AVD's fields do not automatically control other Homey devices. Add Flows such as:
+Unless you explicitly configure a supported **React** connection, an AVD field does not automatically control another Homey device. Add Flows such as:
 
 - AVD button changed → turn a real device on/off.
 - AVD list changed → select a mode on a real device.
@@ -62,9 +75,9 @@ For reliable state, reflect real-device changes back to the AVD. Be careful to a
 
 ## Flow cards for AVD fields
 
-- **When:** Text set, Number set, Yes/No set, Button pushed, List set, or Status set.
+- **When:** Text set, Number set, Yes/No set, Button pushed, or List set. **Status set** is deprecated; use **Text set**.
 - **And:** List is value.
-- **Then:** set a field, status, camera image, name, or warning; set a field from an expression; or set the device available/unavailable.
+- **Then:** set a field, camera image, name, or warning; set a field from an expression; or set the device available/unavailable. The **Set Status** actions are deprecated; use **Set Text** for tile text.
 
 See [Triggers](Flows-Triggers), [Conditions](Flows-Conditions), and [Actions](Flows-Actions) for details.
 

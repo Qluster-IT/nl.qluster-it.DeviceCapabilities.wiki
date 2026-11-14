@@ -17,7 +17,7 @@ The exact wording and order of pairing screens may vary between Homey clients an
 
 ## 3. Configure the AVD
 
-Open the device's settings/repair screen and add only the fields you need. Give each field a name; a field without a configured name is not available to the matching Flow cards. Choose a suitable device class and configure status, icon, and field ordering as needed. See [Advanced Virtual Device](Devices-Advanced-Virtual-Device) for the full guide.
+Open the device's settings/repair screen and add only the fields you need. Give each field a name; a field without a configured name is not available to the matching Flow cards. Choose a suitable device class and configure icons and field ordering as needed. For tile text, use a Text field; the dedicated Status field is deprecated. See [Advanced Virtual Device](Devices-Advanced-Virtual-Device) for the full guide.
 
 ## 4. Connect it to real devices with Flows
 
@@ -30,11 +30,11 @@ For example, a button on an AVD can request that a curtain open, while a trigger
 
 ### Avoid feedback loops
 
-If a Flow mirrors a real device's state back to an AVD, and another Flow sends the AVD value to the real device, make sure that a mirrored update does not unintentionally re-send the command. Use the field trigger's **Changed** mode where appropriate, and test both manual AVD changes and external changes to the real device.
+If a Flow mirrors a real device's state back to an AVD, and another Flow sends the AVD value to the real device, make sure that a mirrored update does not unintentionally re-send the command. Select **Nothing else** in the AVD set-field action when the mirrored update should not execute its When cards. Use the field trigger's **Changed** mode where appropriate, and test both manual AVD changes and external changes to the real device.
 
-## 5. Choose a tile status indicator
+## 5. Show text on the tile
 
-If you want a field to appear as the AVD's tile status, select the desired status indicator in the device settings in the Homey mobile app. Then update that field from a Flow. AVD status actions can set text and optionally a number.
+For new AVDs, use a regular **Text** field for the tile's textual status. Select that Text field as the tile's status indicator in the device settings in the Homey mobile app, then update it with the **Set Text** action. The dedicated **Status** field and **Set Status** actions are deprecated; see [Advanced Virtual Device](Devices-Advanced-Virtual-Device).
 
 ## 6. Start with a small test
 

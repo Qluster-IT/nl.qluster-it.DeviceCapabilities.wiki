@@ -31,9 +31,9 @@ The AVD forum tutorial demonstrates combining music controls, media information,
 
 ## 4. Display a compact multi-value status
 
-Use an AVD to display values that would otherwise occupy several dashboard tiles. Create an appropriate number or text field, then update it from real-device capabilities. Where the app's reflection/calculation configuration is available, aggregate multiple numeric sources (for example, mean or maximum) and format the resulting value.
+Use an AVD to display values that would otherwise occupy several dashboard tiles. Create an appropriate number or text field, then update it from real-device capabilities. For textual tile status, use a Text field rather than the deprecated dedicated Status field. Where the app's reflection/calculation configuration is available, aggregate multiple numeric sources (for example, mean or maximum) and format the resulting value.
 
-The AVD's device class and status field affect how Homey displays information, so test the result in the client where you plan to use it.
+The AVD's device class and selected tile field affect how Homey displays information, so test the result in the client where you plan to use it.
 
 ## 5. Retrieve a past value and its origin
 

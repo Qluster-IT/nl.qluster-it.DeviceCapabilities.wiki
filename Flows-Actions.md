@@ -40,14 +40,13 @@ Select an AVD and configured field, then set the appropriate value:
 - **Set List** by selecting an option, or by supplying text where supported
 - **Set Camera Image**
 
-The field must exist in the device's repair settings. The app triggers the corresponding AVD field trigger so Flows can react to the update.
+The field must exist in the device's repair settings. In the action's final option, **Nothing else** updates the field without executing its AVD When cards; **Execute flowcards (When)** also executes the matching field triggers. Choose deliberately to avoid unwanted feedback loops.
 
-## Set AVD status
+## Deprecated: dedicated AVD Status actions
 
-- **Set Status** sets status text.
-- **Set Status with Number** sets status text and a number.
+The dedicated **Set Status** and **Set Status with Number** actions are deprecated legacy cards. For new configurations, create a regular Text field, select it as the tile's status indicator in the Homey mobile device settings, and use **Set Text** to update it.
 
-The actions include an option to refresh the mobile app display. Use the number form when the tile should show a numeric component alongside the text.
+Use the legacy actions only to maintain existing AVDs that already depend on the dedicated Status field. See [Advanced Virtual Device](Devices-Advanced-Virtual-Device) for the recommended setup.
 
 ## Expressions
 

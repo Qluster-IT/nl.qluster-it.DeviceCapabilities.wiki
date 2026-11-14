@@ -11,11 +11,12 @@ Select an AVD and configured field:
 - **Yes/No set**
 - **Button pushed**
 - **List set**
-- **Status set**
 
-Most field triggers offer modes for **Set** and **Changed**. Use **Set** to react whenever the field is written; use **Changed** when the new value must differ from the previous one. Status triggers can target text, number, or either part of a status field, with set/changed behavior.
+Most field triggers offer modes for **Set** and **Changed**. Use **Set** to react whenever the field is written; use **Changed** when the new value must differ from the previous one. The deprecated **Status set** trigger can target text, number, or either part of a legacy Status field.
 
 These triggers only work for fields configured on the selected AVD. If the field is missing from autocomplete, add and save it in the device's repair settings first.
+
+**Deprecated:** the dedicated **Status set** trigger is a legacy card. For new configurations, use a regular Text field for tile text and trigger from **Text set**.
 
 ## Device capability listener
 

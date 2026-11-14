@@ -9,7 +9,7 @@
 | **Flow Exchange(r)** | Device Capabilities' app-settings workflow for exchanging Flow templates. |
 | **HCS** | Homey Community Store. The HCS template topics allow examples that use community-store apps. |
 | **Insight** | Homey's history for a supported device value. Historical retrieval cannot return data Homey did not record. |
-| **Status indicator** | An AVD field selected to appear as status on the device tile. |
+| **Status indicator** | A field selected to appear on the AVD tile. For new setups, use a regular Text field; the dedicated Status field and its special Flow cards are deprecated. |
 | **TEF** | The Exchanger File: a file used by Device Capabilities to exchange Flow and/or AVD template data. |
 | **Zone** | A Homey location/room. A zone action can optionally include its subzones. |
 

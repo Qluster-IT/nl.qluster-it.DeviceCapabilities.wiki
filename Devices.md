@@ -14,4 +14,4 @@ An AVD is not a proxy that automatically takes over a real device. It stores and
 
 ## Set up an AVD
 
-See [Getting Started](Getting-Started) for the pairing flow and [Advanced Virtual Device](Devices-Advanced-Virtual-Device) for field configuration, status indicators, reflection, and maintenance.
+See [Getting Started](Getting-Started) for the pairing flow and [Advanced Virtual Device](Devices-Advanced-Virtual-Device) for field configuration, tile text, reflection, and maintenance. The dedicated Status field is deprecated; use a Text field for tile text.
