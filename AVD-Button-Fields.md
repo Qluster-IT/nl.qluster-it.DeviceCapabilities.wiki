@@ -10,13 +10,11 @@ A Button field can be a momentary command, an on/off control, or an indicator, d
 
 ## Pick a button behavior
 
-| What you want | Starting point | Important distinction |
-| --- | --- | --- |
-| A one-off command | **Push Button (Default)** | A press is an event, not necessarily a lasting state. |
-| A persistent switch | **On/Off** or **On/Off (Button Tab)** | The on/off value represents state and can be synchronized. |
-| A visual status | **Indicator Only** where offered | Treat the displayed state as feedback, not automatically as a real-device command. |
-| A command with separate indication | **Pushbutton and separate Indicator** where offered | Configure the command and indicator paths separately. |
-| A standard device control | A relevant capability such as `speaker_playing`, `speaker_next`, `locked`, or `windowcoverings_closed` | Use the representation that matches the actual command/state and verify its cards. |
+- **One-off command:** **Push Button (Default)**. A press is an event, not necessarily a lasting state.
+- **Persistent switch:** **On/Off** or **On/Off (Button Tab)**. Its value represents state and can be synchronized.
+- **Visual status:** **Indicator Only**, where offered. Treat the displayed state as feedback, not automatically as a real-device command.
+- **Command with separate indication:** **Pushbutton and separate Indicator**, where offered. Configure command and indicator paths separately.
+- **Standard device control:** a relevant capability such as `speaker_playing`, `speaker_next`, `locked`, or `windowcoverings_closed`. Match the representation to the real command or state and verify its cards.
 
 The first Button field offers extra tile-oriented modes not offered for later buttons, including **Indicator Only**, **Pushbutton and separate Indicator**, and **On/Off (Hidden)**. Available controls and placement also depend on Homey.
 
@@ -51,6 +49,16 @@ For a single group button, first decide whether its state means **any light on**
 ## Example: media and room controls
 
 The [Living Room tutorial](https://community.homey.app/t/app-pro-advanced-virtual-device-device-capabilities-app-with-unique-text-status-indicator/68198) shows media, TV, Xbox, and curtain controls together. Create a `speaker_next` (**Next (media, speaker_next)** in English) or push button for a one-off next-track command, and a separate playing/on-off representation if a persistent playback state is needed. Add [Text](AVD-Text-Fields) fields for track information and a [Number](AVD-Number-Fields) field for volume.
+
+### Play a URL on a speaker
+
+You can use a push button to start an audio URL through the [Music URL Converter app](https://github.com/Qluster-IT/nl.qluster-it.MusicUrlConverter/wiki/Getting-Started#play-your-first-sound):
+
+1. Install Music URL Converter and check that the target device supports Homey's **speaker** feature.
+2. Add a push Button field to the AVD, then create a Flow with its **Button pushed** trigger.
+3. Add Music URL Converter's [Play URL action](https://github.com/Qluster-IT/nl.qluster-it.MusicUrlConverter/wiki/Flow-Actions-Play-URL). Enter a URL that the speaker can reach, or connect a compatible URL token from an earlier card. Test the Flow with a short sample first.
+
+The converter checks the response's **Content-Type** header—the server's label for the file type—and requires the exact supported audio type; a filename extension alone is not enough. See its [formats and limits](https://github.com/Qluster-IT/nl.qluster-it.MusicUrlConverter/wiki/Formats-and-Limits): WAV files must be no larger than 900,000 bytes. For MP3, the 15,000,000-byte limit applies to the advertised `Content-Length`; it is not a hard cap on downloaded bytes. A split-MP3 card finishing means its request completed, not necessarily that the full track finished playing.
 
 ## Non-clickable indicators
 

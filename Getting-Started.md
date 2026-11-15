@@ -1,6 +1,15 @@
 # Getting Started
 
-This guide covers a basic Advanced Virtual Device (AVD). To learn the app's broader Flow-card features, see [Flows](Flows).
+This guide covers a basic Advanced Virtual Device (AVD). To learn the app's other Flow-card features, see [Flows](Flows).
+
+## Contents
+
+- [Install the app](#1-install-the-app)
+- [Add an Advanced Virtual Device](#2-add-an-advanced-virtual-device)
+- [Configure the AVD](#3-configure-the-avd)
+- [Connect it to real devices with Flows](#4-connect-it-to-real-devices-with-flows)
+- [Show text on the tile](#5-show-text-on-the-tile)
+- [Start with a small test](#6-start-with-a-small-test)
 
 ## 1. Install the app
 
@@ -17,7 +26,7 @@ The exact wording and order of pairing screens may vary between Homey clients an
 
 ## 3. Configure the AVD
 
-Open the device's settings/repair screen and add only the fields you need. Give each field a name; a field without a configured name is not available to the matching Flow cards. Choose a suitable device class and configure icons and field ordering as needed. For tile text, use a Text field; the dedicated Status field is deprecated. See [Advanced Virtual Device](Devices-Advanced-Virtual-Device) for the full guide.
+Open the device's settings/repair screen and add only the fields you need. Give each field a name; a field without a configured name is not available to the matching Flow cards. Choose a suitable device class and configure icons and field ordering as needed. See [Advanced Virtual Device](Devices-Advanced-Virtual-Device) for the full guide.
 
 ## 4. Connect it to real devices with Flows
 
@@ -34,7 +43,7 @@ If a Flow mirrors a real device's state back to an AVD, and another Flow sends t
 
 ## 5. Show text on the tile
 
-For new AVDs, use a regular **Text** field for the tile's textual status. Select that Text field as the tile's status indicator in the device settings in the Homey mobile app, then update it with the **Set Text** action. The dedicated **Status** field and **Set Status** actions are deprecated; see [Advanced Virtual Device](Devices-Advanced-Virtual-Device).
+To show text on the tile, select a configured **Text** field as the tile's status indicator in the device settings in the Homey mobile app. Update it with the **Set Text** action.
 
 ## 6. Start with a small test
 
@@ -48,6 +57,7 @@ Before building a larger dashboard or importing a shared template:
 ## Next steps
 
 - [Devices](Devices)
-- [Flow triggers](Flows-Triggers)
-- [Flow actions](Flows-Actions)
+- [AVD field Flowcards](Devices-Advanced-Virtual-Device-Flowcards)
+- [App Flowcards](Flows)
+- [Troubleshooting](Troubleshooting)
 - [Templates and The Exchanger File](Templates-and-Exchanger)

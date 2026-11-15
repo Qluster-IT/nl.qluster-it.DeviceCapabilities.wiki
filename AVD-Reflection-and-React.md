@@ -50,7 +50,7 @@ Under **Reflect → Devices**, add multiple compatible device/property pairs and
 
 For example, the mean of three temperature sensors can summarize a room, but only when their values use compatible units. If a quiet sensor is excluded too early using **Exclude (seconds)**, the result may change even though the device is working. Test missing and stale readings, and do not assume an aggregate indicates each individual device's state.
 
-Formatting expressions and BLL calculations require Better Logic Library. BLL and Chronograph source options also depend on their respective optional integrations. Neither app is required for basic AVDs, plain device reflection, built-in aggregates, or ordinary Flows. For new custom coding, prefer BLL expressions and Functions over the deprecated Device Capabilities app-settings Functions.
+Formatting expressions and BLL calculations require Better Logic Library. BLL and Chronograph source options also depend on their respective optional integrations. Neither app is required for basic AVDs, plain device reflection, built-in aggregates, or ordinary Flows.
 
 ## Example: two dimmable lights
 
@@ -62,7 +62,7 @@ The [shared two-light example](https://community.homey.app/t/share-your-device-a
 4. Add a Number dim field and a path to set both brightness values. For feedback, decide whether to show an average, one selected light's brightness, or something else when the lights differ. Confirm both ranges and units first.
 5. Optionally add an individual Button for each light, with its own command and feedback paths. Test one light on, both on, both off, and changes made outside the AVD.
 
-The historical template asks for an `average` function in Device Capabilities settings. That legacy Functions system is deprecated. Use a built-in mean calculation where it fits, or BLL expressions and Functions for new custom calculations. Review and test an imported template's dependencies before replacing any existing function.
+The historical template asks for an `average` function. For a current setup, use a built-in mean calculation where it fits, or use Better Logic Library for a custom calculation. Review and test an imported template's dependencies before replacing any existing Flow logic.
 
 ## Example: one AVD for multiple relays
 

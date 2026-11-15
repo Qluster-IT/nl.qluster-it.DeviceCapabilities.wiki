@@ -1,44 +1,98 @@
 # App Settings
 
-Device Capabilities settings include app-level tools as well as entry points to templates and the Flow Exchange(r). Exact labels can change between app versions.
+Use the Device Capabilities app settings to exchange Flows, manage icons and custom lists, and enable supported reflection sources. Open the app in Homey and select its **Settings** screen; the exact navigation label can vary by Homey client.
 
-## The Flow Exchange(r)
+## Contents
 
-The Flow Exchange(r) is the app's export/import area for TEF files. Depending on the selected template, it can be used to browse templates, read a shared Flow file, map objects from another Homey to local objects, and generate Flow creation content.
+- [The Flow Exchanger](#the-flow-exchanger)
+- [AVD icons](#avd-icons)
+- [Custom icons](#custom-icons)
+- [Custom lists](#custom-lists)
+- [Reflection sources](#reflection-sources)
+- [JavaScript functions](#javascript-functions)
+- [Next steps](#next-steps)
 
-See [Templates and The Exchanger File](Templates-and-Exchanger) for a complete export/import workflow and compatibility notes.
+## The Flow Exchanger
 
-## Icons
+The **Flow Exchanger** exports and imports TEF files (**The Exchanger File**). A TEF can contain selected Flows and, depending on the workflow, AVD templates and icons.
 
-**Custom Icons** manages the icon slots available to supported AVD fields: double-click a name to give it a description, use the upload button to replace a slot with an SVG, or use the search button to choose a default icon. The **Your virtual devices** section separately lets you select or upload an icon for an AVD itself where its editing controls are available.
+### Export Flows
 
-To use a field icon, open that AVD's **Repair/Maintenance** screen and choose **Icon** on a named field where the selector is offered. Managing an icon here does not make the selector available for every representation: for example, a Number **Sensor (Default)** offers it, whereas a standard temperature field does not. Some Button modes lose the selector when the real-field checkbox is enabled. See [When each control is shown](AVD-Field-Configuration#when-each-control-is-shown) for the full matrix.
+1. Open **Flow Exchanger → Export**.
+2. Select the Flows to include.
+3. Choose whether the output should be minified or compressed, if useful.
+4. Create the TEF and copy it from the text field.
+5. Use **Post Template** to open the matching community sharing topic, then explain the required apps, devices, and setup.
 
-The app settings instruct you to restart Device Capabilities after changing an icon so the new image is applied. Changing a field's selected icon can also change its underlying capability, so review dependent Flows and tags before saving the field.
+### Import Flows
 
-## Functions and expressions
+1. Open **Flow Exchanger → Import** and paste the TEF.
+2. Choose **Read Flows** to inspect the referenced Flows and Homey objects.
+3. Map the creator's devices, zones, users, variables, app tokens, and other objects to items on your Homey where appropriate.
+4. Review the generated content. The importer prepares a script for the [Homey API Playground](https://tools.developer.homey.app/tools/api-playground); read it before running it.
+5. Check every created Flow and test it before enabling automations that control important devices.
 
-> **Deprecated / legacy:** The **Functions** section in Device Capabilities app settings is the old function system. For new calculations and reusable functions, prefer **Better Logic Library (BLL) coding, expressions, and Functions** instead.
+An imported Flow can refer to apps, devices, or variables that are not on your Homey. Replacing references does not prove that the Flow behaves identically. Follow the [TEF guide](Templates-and-Exchanger) for templates and safety checks.
 
-The [historical AVD tutorial](https://community.homey.app/t/app-pro-advanced-virtual-device-device-capabilities-app-with-unique-text-status-indicator/68198) creates an `average` function in Device Capabilities settings. Treat that part as legacy guidance rather than the recommended way to build a new setup.
+## AVD icons
 
-BLL supports custom functions and expressions in its own app settings and in supported Device Capabilities inputs, including the BLL field-expression action and AVD reflection. See the [Better Logic Library user documentation](https://community.homey.app/t/app-pro-better-logic-library-for-users/71876) and its [supported-apps overview](https://community.homey.app/t/app-pro-better-logic-library-for-users/71876/4) for current syntax and examples.
+The **Your virtual devices** section lets you choose a default icon or upload an SVG icon for an Advanced Virtual Device where the editing controls are available. The app asks you to restart Device Capabilities after changing an icon so that it is applied.
 
-### Moving an existing function
+## Custom icons
 
-1. Identify the old function and every Flow or expression that calls it. Keep the existing function in place while migrating: removing it can break those Flows.
-2. Install and configure Better Logic Library if you choose to use BLL, then recreate the desired calculation using BLL's documented expressions or custom Functions.
-3. Update the relevant Flows or AVD reflection settings to use a supported BLL input. Do not assume the old function's syntax, arguments, or return type can be copied unchanged.
-4. Compare old and new results using known inputs, including edge cases, and test the complete automation. Remove the old function only after all dependent uses have been migrated and verified.
+**Custom Icons** manages icons available to supported AVD fields:
 
-BLL is optional for basic AVDs and ordinary Flow cards. Install it when you want its coding, expressions, Functions, or another feature explicitly requiring it; a straightforward numeric aggregate may also be available directly in the field's reflection settings.
+- Double-click an icon name to edit its description.
+- Use the upload control to replace an icon with an SVG.
+- Use the search control to select a built-in icon.
+- Restart Device Capabilities after changing an icon.
 
-## Templates
+Field-icon selectors appear only for supported field representations. The AVD's device icon is managed separately. See [field configuration](AVD-Field-Configuration#show-as-icons-and-flow-cards) for the controls available for each field type.
 
-The app can retrieve and select shared templates in supported app settings and AVD workflows. A template may include Flow references or rely on other apps installed on the creator's Homey. Inspect its description and dependencies before selecting it.
+## Custom lists
 
-## Support and diagnostics
+Create a custom list when an AVD List field needs choices that are specific to your setup.
 
-Use the app's diagnostic Flow action only when needed to collect information about an AVD for support. When reporting an issue, include the app version, Homey model/software version, relevant Flow-card settings, and the exact error text; do not include account credentials or other secrets.
+1. Open **Lists**, enter a list name, and choose **Add custom list**.
+2. Add each option with a stable **ID** and a readable title. IDs are case-sensitive.
+3. Add translated titles for the languages you use, then save the list.
+4. Select the list in an AVD List field and save the device.
+5. Use the AVD [Set List actions](Devices-Advanced-Virtual-Device-Flowcards-Actions) or the [List is value condition](Devices-Advanced-Virtual-Device-Flowcards-Conditions) to select or check an option.
 
-For official defect reports, use the [GitHub issue tracker](https://github.com/Qluster-IT/nl.qluster-it.DeviceCapabilities/issues). For usage questions, use the [community support topic](https://community.homey.app/t/app-pro-device-capabilities-enhance-the-capabilities-of-devices/43287).
+Use short IDs such as `home`, `away`, and `sleep`; use titles such as `At home` for what readers see. Flow cards compare the stored ID, not its translated title. Editing or removing a list or option can affect AVD fields and Flows that use it, so check those references before making changes.
+
+For examples, see [List fields](AVD-List-Fields) and the AVD's [List Flowcards](Devices-Advanced-Virtual-Device-Flowcards-Conditions).
+
+## Reflection sources
+
+The app's **Functions** settings screen contains both the **Reflection** switches and custom JavaScript functions. Its Reflection controls enable reflection initialization for supported apps. Enable only the integration you plan to use; basic AVDs, built-in device reflection, and ordinary Flows do not require these optional apps.
+
+- [Better Logic Library](https://homey.app/a/net.i-dev.betterlogic/) can provide supported values and BLL expressions. See its [App Settings](https://github.com/Qluster-IT/nl.qluster-it.BetterLogicLibrary/wiki/App-Settings) and [BLL coding guide](https://github.com/Qluster-IT/nl.qluster-it.BetterLogicLibrary/wiki/BLL-Coding).
+- [Chronograph](https://homey.app/a/nl.fellownet.chronograph/) can provide supported timer and stopwatch values. See its setup guides for [Timer devices](https://github.com/Qluster-IT/nl.qluster-it.Chronograph/wiki/Devices-Timer) and [Stopwatch devices](https://github.com/Qluster-IT/nl.qluster-it.Chronograph/wiki/Devices-Stopwatch).
+
+The available switches depend on which supported app is installed. After enabling a source, choose it under **Reflect** in the AVD field settings and verify that the source reports the value you expect.
+
+## JavaScript functions
+
+The **Functions** section lets you save named JavaScript functions for use in the app's JavaScript expression cards. These are optional; ordinary AVDs and Flows do not need a custom function. The app's expressions support Better Logic Library separately, and BLL offers more features.
+
+1. In app settings, open **Functions** and enter a unique **Function name**, such as `double`.
+2. Choose **Add function**, then **Edit** beside the new entry.
+3. Enter an anonymous JavaScript function and save it. For example, with the name `double`, use:
+
+   ```javascript
+   (function (value) {
+     return value * 2;
+   })
+   ```
+
+4. In an expression card, call it by its saved name, for example `double(21)`. The expression returns `42`; connect the card's result token to a compatible later input.
+
+Keep the function name and expression call identical, use valid JavaScript, and test the result before relying on it in an automation. Deleting or renaming a function can break expressions that call it. If you prefer, use the app's [expression cards](Flows-Actions) or the separate [BLL expression card](Devices-Advanced-Virtual-Device-Flowcards-Actions-Set-Expression-with-BLL).
+
+## Next steps
+
+- [Configure AVD fields](AVD-Field-Configuration)
+- [Build and connect an AVD](Devices-Advanced-Virtual-Device)
+- [Share or import templates](Templates-and-Exchanger)
+- [Browse Flowcards](Flows)

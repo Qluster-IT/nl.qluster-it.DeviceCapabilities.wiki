@@ -18,7 +18,7 @@ Zone actions can set a selected capability across matching devices in a zone, wi
 
 ### Build Advanced Virtual Devices
 
-An AVD is a configurable virtual device with fields such as text, number, Yes/No, button, list, camera, and status. Flows can set those fields, react to changes, and use an AVD as a compact dashboard or an automation control surface. The official listing describes the field types as addable without a fixed count.
+An AVD is a configurable virtual device with text, number, Yes/No, button, list, and camera fields. Flows can set those fields, react to changes, and use an AVD as a compact dashboard or an automation control surface. The official listing describes the field types as addable without a fixed count.
 
 ### Exchange Flows and AVD templates
 
@@ -39,4 +39,5 @@ The app can integrate with Better Logic Library (BLL) and Chronograph for suppor
 - [Getting Started](Getting-Started)
 - [Advanced Virtual Device](Devices-Advanced-Virtual-Device)
 - [Flows](Flows)
+- [AVD Flowcards](Devices-Advanced-Virtual-Device-Flowcards)
 - [Community and official references](References)

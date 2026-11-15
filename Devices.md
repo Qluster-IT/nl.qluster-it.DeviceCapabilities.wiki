@@ -6,7 +6,7 @@ Device Capabilities currently adds one device type: the **Advanced Virtual Devic
 
 | Device | Purpose |
 | --- | --- |
-| [Advanced Virtual Device](Devices-Advanced-Virtual-Device) | Create a custom Homey device with configurable fields, status, controls, icons, and optional reflected values. |
+| [Advanced Virtual Device](Devices-Advanced-Virtual-Device) | Create a custom Homey device with configurable fields, controls, icons, and optional reflected values. |
 
 ## Important distinction
 
@@ -14,4 +14,4 @@ An AVD is not a proxy that automatically takes over a real device. It stores and
 
 ## Set up an AVD
 
-See [Getting Started](Getting-Started) for the pairing flow and [Advanced Virtual Device](Devices-Advanced-Virtual-Device) for field configuration, tile text, reflection, and maintenance. The dedicated Status field is deprecated; use a Text field for tile text.
+See [Getting Started](Getting-Started) for the pairing flow and [Advanced Virtual Device](Devices-Advanced-Virtual-Device) for field configuration, tile text, reflection, and maintenance. Its [Flowcards](Devices-Advanced-Virtual-Device-Flowcards) page links to each device-specific card group.

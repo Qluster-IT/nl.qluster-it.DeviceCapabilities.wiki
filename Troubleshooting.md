@@ -5,13 +5,13 @@
 - Confirm that the field is configured and saved in the AVD's repair/settings screen.
 - Confirm that the selected device is the intended AVD.
 - Reopen the Flow-card selector and search for the configured field name.
-- Check that the selected card expects the field's type (text, number, Yes/No, button, list, status, or camera).
+- Check that the selected card expects the field's type (text, number, Yes/No, button, list, or camera).
 
 ## A Flow triggers, but the AVD value is stale
 
 An AVD only changes when a Flow, reflection, API call, or other app behavior writes its field. Add or repair a Flow that mirrors the real device's state to the AVD. If both directions are automated, test for feedback loops.
 
-For new setups, use a regular Text field as the tile's status indicator and update it with **Set Text**. Verify that the Text field is selected in the Homey mobile device settings. The dedicated Status field and its status actions are deprecated; if maintaining an existing AVD that uses them, verify that the legacy action targets the correct field.
+To show a text label on the tile, verify that the intended Text field is selected in the Homey mobile device settings and update it with **Set Text**.
 
 ## A real field or default Flow card is missing
 
@@ -48,8 +48,8 @@ User and client tokens are only populated when Homey stored that information.
 ## The error-wait condition does not continue
 
 - Verify that the device accepts the requested Boolean capability.
-- Trigger the normal device action once and inspect the actual error returned by the device app/driver.
-- Enter the exact error value the condition expects, not an approximate phrase.
+- Trigger the normal device action once and inspect the error details returned by the device app/driver.
+- Enter the error **name** expected by the condition, not an approximate message phrase.
 - Confirm that repeated writes are safe for this device.
 - Check that the condition's wait window has not expired.
 
@@ -69,4 +69,4 @@ Install Better Logic Library only if you need a feature explicitly marked as a B
 
 ## Report a problem
 
-For support, include the app version, Homey model/software version, exact card and arguments, expected result, actual result, and relevant error text. Remove private data from screenshots and logs. Use the [GitHub issue tracker](https://github.com/Qluster-IT/nl.qluster-it.DeviceCapabilities/issues) for reproducible defects, or the [community topic](https://community.homey.app/t/app-pro-device-capabilities-enhance-the-capabilities-of-devices) for questions and troubleshooting.
+For support, include the app version, Homey model/software version, exact card and arguments, expected result, actual result, and relevant error details. Remove private data from screenshots and logs. Use the [GitHub issue tracker](https://github.com/Qluster-IT/nl.qluster-it.DeviceCapabilities/issues) for reproducible defects, or the [community topic](https://community.homey.app/t/app-pro-device-capabilities-enhance-the-capabilities-of-devices/43287) for questions and troubleshooting.

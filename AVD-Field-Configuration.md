@@ -8,6 +8,20 @@ The field guides explain each field's own controls. This page explains the setti
 
 *Illustration, not a Homey screenshot.*
 
+## Contents
+
+- [Plan before adding fields](#plan-before-adding-fields)
+- [Add, change, and order fields](#add-change-and-order-fields)
+- [Show as, icons, and Flow cards](#show-as-icons-and-flow-cards)
+- [When each control is shown](#when-each-control-is-shown)
+- [Before changing a working field](#before-changing-a-working-field)
+- [Tags, Insights, and hidden fields](#tags-insights-and-hidden-fields)
+- [Reflect a device property](#reflect-a-device-property)
+- [Formatting and excluding old values](#formatting-and-excluding-old-values)
+- [React to field changes](#react-to-field-changes)
+- [Using Flows instead](#using-flows-instead)
+- [Related guides](#related-guides)
+
 ## Plan before adding fields
 
 For each item, decide:
@@ -44,28 +58,27 @@ Homey's default cards differ from Device Capabilities' AVD-specific cards, such 
 
 ### When each control is shown
 
-These are the current AVD repair-screen conditions, not settings that apply to every AVD at once. First create the field and enter a **Name**; its controls appear under that field. **Show as** is available for named Text, Number, Yes/No, Button, and List fields. Cameras and the legacy Status field have no Show as selector.
+These are the current AVD repair-screen conditions, not settings that apply to every AVD at once. First create the field and enter a **Name**; its controls appear under that field. **Show as** is available for named Text, Number, Yes/No, Button, and List fields. Camera fields have no Show as selector.
 
-| Field and Show as | Real/default Flowcards checkbox | Field Icon selector |
-| --- | --- | --- |
-| Text: **Sensor (Default)** | No | Yes |
-| Text: standard capability, such as Artist or Track | **Create real field and Default Flowcards** | No |
-| Number: **Sensor (Default)** | **Create Default Flowcards** | Yes, whether the checkbox is on or off |
-| Number: **Slider** or a standard capability | **Create real field and Default Flowcards** | No |
-| Yes/No: **Sensor (Default)** or **Alarm (Custom)** | No | Yes |
-| Yes/No: standard capability, such as Motion Alarm | **Create real field and Default Flowcards** | No |
-| Button: **Push Button (Default)** or **On/Off** | **Create real field and Default Flowcards**, when that Show as is explicitly selected | Yes only while the checkbox is off |
-| Button: **On/Off (Button Tab)** | No | Yes |
-| Button 1: **Indicator Only**, **Pushbutton and separate Indicator**, or **On/Off (Hidden)** | No | No |
-| Button: standard capability, such as Playing or Locked | **Create real field and Default Flowcards** | No, even when the checkbox is off |
-| List: **Picker (Default)**, **Ternary**, or **Custom list** | No | No |
-| List: standard capability, such as Thermostat mode | **Create real field and Default Flowcards** | No |
-| Camera | No | No |
-| Legacy Status field | No | Yes |
-
+- **Text**
+  - **Sensor (Default):** no real-field checkbox; the Field Icon selector is available.
+  - Standard capabilities, such as Artist or Track: **Create real field and Default Flowcards**; no Field Icon selector.
+- **Number**
+  - **Sensor (Default):** **Create Default Flowcards**; the Field Icon selector is available whether it is on or off.
+  - **Slider** or a standard capability: **Create real field and Default Flowcards**; no Field Icon selector.
+- **Yes/No**
+  - **Sensor (Default)** or **Alarm (Custom):** no real-field checkbox; the Field Icon selector is available.
+  - Standard capabilities, such as Motion Alarm: **Create real field and Default Flowcards**; no Field Icon selector.
+- **Button**
+  - **Push Button (Default)** or **On/Off:** **Create real field and Default Flowcards** appears when the Show as choice is explicitly selected. The Field Icon selector is available only while that checkbox is off.
+  - **On/Off (Button Tab):** no checkbox; the Field Icon selector is available.
+  - Button 1's **Indicator Only**, **Pushbutton and separate Indicator**, and **On/Off (Hidden)** modes: no checkbox or Field Icon selector.
+  - Standard capabilities, such as Playing or Locked: **Create real field and Default Flowcards**; no Field Icon selector, even when the checkbox is off.
+- **List**
+  - **Picker (Default)**, **Ternary**, or **Custom list:** no checkbox or Field Icon selector.
+  - Standard capabilities, such as Thermostat mode: **Create real field and Default Flowcards**; no Field Icon selector.
+- **Camera:** no checkbox or Field Icon selector.
 For a Button with no Show as value selected yet, the checkbox is hidden and the Icon selector is shown. Select **Push Button (Default)** explicitly to show its checkbox. A List with an unset Show as value can display the checkbox even though the app falls back to its app-defined picker; select the intended representation explicitly before deciding whether the checkbox applies.
-
-The dedicated Status field is deprecated; use a regular Text field for new tile-status setups.
 
 For Number **Sensor (Default)**, the checkbox uses an app-defined numeric capability rather than turning the field into a standard temperature or power sensor. **Slider** is app-defined too, despite the broader checkbox label. Button 1 has additional tile modes; see [Button fields](AVD-Button-Fields). [Show as reference](AVD-Show-As-Reference) lists the available representations, which depend on field type, Homey version, and app version.
 
@@ -97,13 +110,13 @@ When **Reflect** is offered, the field can follow a compatible source automatica
 3. Save, change or wait for the real source, and check that the AVD shows the expected value. If the device does not report a value, reflection cannot invent one.
 4. Where available, add additional devices and choose an appropriate **Calculation**. Number fields offer aggregate operations; Yes/No fields offer any/all variants. Text and List multi-device calculations use a BLL expression.
 
-Some types also offer sources from optional apps such as Better Logic Library or Chronograph, when those integrations are available. For example, a Text field can select a Chronograph's elapsed or remaining duration and format it with an expression. The app or BLL expression features involved must be available; ordinary AVDs and ordinary Flows do not require them.
+Some types also offer sources from optional apps such as Better Logic Library or Chronograph, when those integrations are available. For example, a Text field can select a Chronograph timer's remaining duration or a stopwatch's elapsed duration and format it with an expression. See the [Timer](https://github.com/Qluster-IT/nl.qluster-it.Chronograph/wiki/Devices-Timer) and [Stopwatch](https://github.com/Qluster-IT/nl.qluster-it.Chronograph/wiki/Devices-Stopwatch) setup pages. The app or BLL expression features involved must be available; ordinary AVDs and ordinary Flows do not require them.
 
 ### Formatting and excluding old values
 
 Where shown, **BLL expression** can format a value. The UI describes the variables available for that particular source, such as `$value` and `$values`. Multiple reflected Text values can use the screen's example `$values.join(',')` as a calculation. Better Logic Library is required for its expressions. Test with actual input types and decide how to handle missing values.
 
-For reusable calculations in new setups, prefer BLL coding, expressions, and Functions over the deprecated legacy Functions in Device Capabilities app settings. Existing legacy functions should not be removed until all dependent Flows have been migrated and tested; see [App Settings](App-Settings).
+For reusable calculations, the app's JavaScript expression cards can call functions saved in [App Settings](App-Settings#javascript-functions); Better Logic Library is another option where supported. See [Flowcards](Flows) for the expression cards and [App Settings](App-Settings#reflection-sources) for optional reflection integrations.
 
 **Exclude (seconds)** can exclude a source value once it is older than the chosen number of seconds. This is useful for a source that is expected to report frequently but may stop reporting. A perfectly valid battery sensor may update only when its value changes or at a long interval: an aggressively short cutoff can exclude it even when it works. Leave the setting unset unless exclusion is wanted, and choose a threshold based on how that specific device reports.
 

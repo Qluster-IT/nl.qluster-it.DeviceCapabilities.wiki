@@ -19,6 +19,7 @@
 - [The Flow Exchange(r) — HCS edition](https://community.homey.app/t/the-flow-exchange-r-hcs-edition-exchange-your-flows-with-others/69556)
 - [Public Announcement tutorial](https://community.homey.app/t/tutorial-how-to-make-a-great-public-announcement-p-a-system-with-any-device/43481)
 - [Custom picker request and examples](https://community.homey.app/t/request-custom-picker-for-advanced-virtual-devices-from-the-device-capabilities-app/79440)
+- [Capability-duration trigger example with screenshots (24 May 2023)](https://community.homey.app/t/neue-moglichkeiten-einer-trigger-karte-in-device-capabilities/81054)
 - [Developer explanation of real fields, default Flow cards, and Climate](https://community.homey.app/t/request-custom-picker-for-advanced-virtual-devices-from-the-device-capabilities-app/79440/111)
 - [Custom list with screenshots and Flows](https://community.homey.app/t/request-custom-picker-for-advanced-virtual-devices-from-the-device-capabilities-app/79440/110)
 - [Reflect and React curtain example](https://community.homey.app/t/app-pro-advanced-virtual-device-device-capabilities-app-with-unique-text-status-indicator/68198/303)
@@ -43,9 +44,13 @@
 - [Flow Exchange(r) — German template topic](https://community.homey.app/t/the-flow-exchange-r-tauschen-sie-ihre-flows-mit-anderen-aus/69584)
 - [Flow Exchange(r) — German help topic](https://community.homey.app/t/the-flow-exchange-r-helfen-und-fragen-stellen/69807)
 
+## Related Qluster-IT apps
+
+- [Music URL Converter — play your first sound](https://github.com/Qluster-IT/nl.qluster-it.MusicUrlConverter/wiki/Getting-Started#play-your-first-sound) — use its Play URL action from a Flow triggered by an AVD button.
+
 ## Further reading
 
-Community posts can describe older versions or depend on third-party integrations. Treat them as examples, verify security and compatibility, and use Text fields instead of the deprecated dedicated Status field in new AVDs.
+Community posts can describe earlier interfaces or depend on third-party integrations. Treat them as examples, verify current settings and compatibility, and follow the current field guides.
 
 - [Homey API Playground](https://tools.developer.homey.app/tools/api-playground) — used by the documented community Flow-import workflow to run generated Flow-creation code. Review code before execution.
 - [The Flow Exchange(r) how-to and examples](https://community.homey.app/t/the-flow-exchange-r-exchange-your-flows-with-others/68981)

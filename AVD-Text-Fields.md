@@ -4,11 +4,18 @@
 
 Text fields hold words or formatted text: a song title, a message, the name of the current mode, or a summary for a device tile. They are also the recommended way to create a tile status indicator.
 
-> **The dedicated AVD Status field and its special Flow cards are deprecated.** For a new setup, add a regular Text field, choose that field as the tile's status indicator in Homey's mobile device settings, and update it using **Set Text**. This does not deprecate Homey's tile status indicator itself.
-
 ![Illustration of the six AVD field categories](AVD-Field-Types.svg)
 
 *Illustration, not a Homey screenshot.*
+
+## Contents
+
+- [Create a Text field](#create-a-text-field)
+- [Example: tile summary](#example-tile-summary)
+- [Example: music dashboard](#example-music-dashboard)
+- [Combine or format sources](#combine-or-format-sources)
+- [Example: alternating plant readings](#example-alternating-plant-readings)
+- [Troubleshooting](#troubleshooting)
 
 ## Create a Text field
 
@@ -46,8 +53,6 @@ The [Living Room AVD tutorial](https://community.homey.app/t/app-pro-advanced-vi
 3. Add a [Number](AVD-Number-Fields) field for volume and [Buttons](AVD-Button-Fields) for play and next. Connect controls separately; text fields alone do not control the player.
 4. Change tracks and check that all fields update. Decide what your Flow should show when playback stops or a source sends an empty value.
 
-The tutorial's older dedicated Status examples should be adapted to a regular Text field.
-
 ## Combine or format sources
 
 With **Reflect → Devices**, select a compatible device and property. Text accepts text/enum sources directly; other types may need formatting. When selecting multiple properties, the screen offers a BLL calculation, with `$values.join(',')` as an example. This joins the values with commas and requires Better Logic Library. Check ordering, missing values, and whether the resulting text is actually useful before using it as a tile indicator.
@@ -56,7 +61,7 @@ Optional Chronograph and BLL sources may provide additional properties and forma
 
 ## Example: alternating plant readings
 
-The [community plant-sensor example](https://community.homey.app/t/teilen-sie-ihr-gerat-erweiterte-virtuelle-gerate-aus-den-geratefahigkeiten/69583/4) cycles several readings on one tile. For a current approach, create one Text field, select it for the tile, and use timed Flow actions to set short descriptions such as `Plant 1: 45%` and `Plant 2: 52%` from the actual sensor tokens. The historical example uses the deprecated dedicated Status field; substitute **Set Text**.
+The [community plant-sensor example](https://community.homey.app/t/teilen-sie-ihr-gerat-erweiterte-virtuelle-gerate-aus-den-geratefahigkeiten/69583/4) cycles several readings on one tile. Create one Text field, select it for the tile, and use timed Flow actions to set short descriptions such as `Plant 1: 45%` and `Plant 2: 52%` from the actual sensor tokens.
 
 Keep the schedule modest, and ensure the cycling Flow cannot start repeated overlapping runs. Separate Number fields may be better if the values also need history or calculation.
 

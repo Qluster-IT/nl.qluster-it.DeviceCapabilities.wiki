@@ -4,11 +4,24 @@
 
 These projects illustrate different ways to combine AVD fields, Flows, reflection, and other apps. They are adapted from community examples, not promises that every device exposes the same capabilities. Follow each source link for the original posts, screenshots, and, where provided, templates.
 
-> **Older examples may use the deprecated dedicated Status field.** In new AVDs, create a regular Text field, choose it as the tile's status indicator in Homey's mobile device settings, and use **Set Text** or a supported reflection source.
-
 ![Illustration of the paths for controlling a device and displaying its actual state](AVD-Control-and-Reflection.svg)
 
 *Illustration, not a Homey screenshot.*
+
+## Contents
+
+- [Living room: music, curtains, TV, and console](#1-living-room-music-curtains-tv-and-console)
+- [Three-room light switch](#2-three-room-light-switch)
+- [Plant moisture and air-quality rotation](#3-plant-moisture-and-air-quality-rotation)
+- [Compact mower dashboard](#4-a-compact-mower-dashboard)
+- [Solar dashboard from MQTT](#5-solar-dashboard-from-mqtt)
+- [Heat-pump monitoring](#6-heat-pump-monitoring)
+- [Power station or sprinkler overview](#7-a-power-station-or-sprinkler-overview)
+- [Mode picker](#8-mode-picker)
+- [Solar azimuth sensor](#9-solar-azimuth-sensor)
+- [Two lights or several relays](#10-two-lights-or-several-relays)
+- [Display images from an FTP folder](#11-display-images-from-an-ftp-folder)
+- [Before using a community project](#before-using-a-community-project)
 
 ## 1. Living room: music, curtains, TV, and console
 
@@ -16,15 +29,13 @@ The [original Living Room tutorial](https://community.homey.app/t/app-pro-advanc
 
 ### Plan the fields
 
-| Purpose | Suggested field | Input or output |
-| --- | --- | --- |
-| Current track, artist, and album | Three [Text fields](AVD-Text-Fields), using the matching media representations | Player state → AVD |
-| Playback | A [Button](AVD-Button-Fields) using a suitable playing representation | AVD command → player; player state → AVD |
-| Previous/next | One-off media buttons | AVD press → player command |
-| Volume | [Number](AVD-Number-Fields), `volume_set` where suitable | AVD command and player feedback |
-| Curtain positions | One Number field per curtain, `windowcoverings_set` where suitable | Individual command and position feedback |
-| TV and console | Separate on/off-style Buttons | Commands and, if available, feedback |
-| Room summary | Regular Text field | Source or Flow → AVD tile |
+- **Current track, artist, and album:** three [Text fields](AVD-Text-Fields) using the matching media representations. Feed them from player state.
+- **Playback:** a [Button](AVD-Button-Fields) with a suitable playing representation. Connect its AVD command to the player, and reflect the player's reported state back.
+- **Previous/next:** one-off media buttons. A press sends a command to the player.
+- **Volume:** a [Number](AVD-Number-Fields), using `volume_set` where suitable. Connect commands and player feedback.
+- **Curtain positions:** one Number field per curtain, using `windowcoverings_set` where suitable. Connect each curtain's command and position feedback separately.
+- **TV and console:** separate on/off-style Buttons, with commands and feedback where supported.
+- **Room summary:** a regular Text field. A source or Flow updates the AVD tile.
 
 ### Build and test in stages
 
@@ -48,7 +59,7 @@ The forum tutorial also adds a main curtain button whose indicator is light when
 
 Do not treat an average position as automatically equivalent to every possible definition of `any open`; decide what partly open or unavailable means for your devices.
 
-The historical tutorial's `average` function in Device Capabilities settings uses the old, deprecated Functions system. For new custom calculations, prefer BLL coding, expressions, and Functions; see [App Settings](App-Settings). An available built-in reflection aggregate may be enough without a custom function or BLL.
+For a custom calculation, use a built-in reflection aggregate when it fits, or use Better Logic Library where the field supports its expressions. See [App Settings](App-Settings) for the optional reflection integration.
 
 ## 2. Three-room light switch
 
@@ -70,7 +81,7 @@ The [German sharing topic's four-sensor example](https://community.homey.app/t/t
 3. Arrange the next run so it does not overlap an unfinished sequence. Use a sensible schedule rather than creating a rapid or uncontrolled loop.
 4. Test what happens when a sensor's token is unavailable or stale. For graphing or numeric comparisons, also create individual Number fields or use the real sensors' own values.
 
-The original post predates the recommended Text-field approach; do not copy its dedicated Status-field setup into a new AVD.
+The original post predates the current Text-field approach; follow the current field guide when adapting its idea.
 
 ## 4. A compact mower dashboard
 
@@ -81,7 +92,7 @@ A [German Device Capabilities discussion](https://community.homey.app/t/device-c
 3. Optionally add separate Number fields for battery, temperature, and voltage when you need tags or Insights for individual values.
 4. Confirm each value and unit against the real mower. Decide how the display should indicate that a source is unavailable instead of assuming the last reading is current.
 
-The historical forum screenshots use an older status mechanism; adapt the idea to Text fields.
+The forum screenshots show an earlier interface; use a Text field for a current tile label.
 
 ## 5. Solar dashboard from MQTT
 

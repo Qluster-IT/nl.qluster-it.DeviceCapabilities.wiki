@@ -2,20 +2,18 @@
 
 Welcome to the community wiki for **Device Capabilities**, a Homey app that adds Flow tools for device capabilities and lets you create configurable virtual devices called **Advanced Virtual Devices (AVDs)**.
 
-## Start here
+## I want to...
 
-- [Overview](Overview) — what the app does and when to use it.
-- [Getting Started](Getting-Started) — install the app and create your first AVD.
-- [Devices](Devices) — the app's AVD device and setup.
-- [Advanced Virtual Device](Devices-Advanced-Virtual-Device) — configure fields, status, icons, and live values, with separate guides for each field type.
-- [AVD Examples](AVD-Examples) — step-by-step designs inspired by community projects.
-- [App Settings](App-Settings) — icons, templates, and app-level options.
-- [Flows](Flows) — Flow-card groups and how to use them.
-- [Templates and The Exchanger File](Templates-and-Exchanger) — share and import AVDs and Flows.
-- [Use Cases](Use-Cases) — practical automation patterns.
-- [Troubleshooting](Troubleshooting) — common questions and checks.
-- [Glossary](Glossary) — app-specific terminology.
-- [References](References) — official listing, issue tracker, and community topics.
+| I want to… | Start here |
+| --- | --- |
+| Install the app and create a virtual device | [Getting Started](Getting-Started) |
+| Configure fields, icons, or reflected values | [Advanced Virtual Device](Devices-Advanced-Virtual-Device) |
+| Connect a virtual field to a real device | [Flowcards](Devices-Advanced-Virtual-Device-Flowcards) and [AVD examples](AVD-Examples) |
+| Use capability, zone, or app Flow cards | [Flows](Flows) |
+| Manage icons, lists, expressions, or Flow templates | [App Settings](App-Settings) |
+| Import or share an AVD or Flow | [Templates and The Exchanger File](Templates-and-Exchanger) |
+| Find an example or solve a problem | [Use Cases](Use-Cases) or [Troubleshooting](Troubleshooting) |
+| Check a term, integration, or source | [Glossary](Glossary) or [References](References) |
 
 ## What is in this wiki?
 
