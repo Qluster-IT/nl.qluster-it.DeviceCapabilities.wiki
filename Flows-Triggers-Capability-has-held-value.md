@@ -22,8 +22,6 @@ Select the exact device, app, zone, capability, or saved AVD field that the card
 
 This card does not provide output tokens.
 
-A **token** is a value produced by a Flow card. Connect it from this card to the matching input on a later card instead of copying a live value by hand.
-
 ## How it works and limits
 
 Comparisons include equals, not-equals, contains, greater/greater-or-equal, and less/less-or-equal. Units are seconds, minutes, hours, and days. Match the comparison to the capability type. Homey must report the values for the app to track them.

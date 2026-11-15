@@ -23,8 +23,6 @@ Select the exact device, app, zone, capability, or saved AVD field that the card
 
 This card does not provide output tokens.
 
-A **token** is a value produced by a Flow card. Connect it from this card to the matching input on a later card instead of copying a live value by hand.
-
 ## How it works and limits
 
 The app parses the input as JSON before sending it. A JSON string needs double quotes (`"eco"`); numbers and Booleans do not (`25`, `true`). The target integration must accept that value and structure.

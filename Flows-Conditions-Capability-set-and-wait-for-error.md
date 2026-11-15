@@ -19,8 +19,6 @@ Select the exact device, app, zone, capability, or saved AVD field that the card
 
 This card does not provide output tokens.
 
-A **token** is a value produced by a Flow card. Connect it from this card to the matching input on a later card instead of copying a live value by hand.
-
 ## How it works and limits
 
 The condition retries the Boolean write about every 250 milliseconds, until the error **name** matches its Error input or the approximately 20-second wait expires. It is not a generic delay. Choose a settable Boolean capability only when repeated writes are safe. The implementation compares the error name, not an arbitrary message phrase.

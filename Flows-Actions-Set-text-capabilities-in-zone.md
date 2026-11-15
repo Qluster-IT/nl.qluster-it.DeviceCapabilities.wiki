@@ -23,8 +23,6 @@ Select the exact device, app, zone, capability, or saved AVD field that the card
 
 This card does not provide output tokens.
 
-A **token** is a value produced by a Flow card. Connect it from this card to the matching input on a later card instead of copying a live value by hand.
-
 ## How it works and limits
 
 Choose a capability and zone; optional device class, brand, and device type narrow the target set. Select a zone or supply its tag; subzones are optional. Only devices with the capability are changed, and their integrations decide which values they accept.

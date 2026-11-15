@@ -17,8 +17,6 @@ Select the exact device, app, zone, capability, or saved AVD field that the card
 
 This card does not provide output tokens.
 
-A **token** is a value produced by a Flow card. Connect it from this card to the matching input on a later card instead of copying a live value by hand.
-
 ## How it works and limits
 
 Choose a brand, device type, both, or neither. Every matching device must be available. If no device matches, the all-items check is true, so use filters that identify the set you need. Availability does not prove that commands will work.

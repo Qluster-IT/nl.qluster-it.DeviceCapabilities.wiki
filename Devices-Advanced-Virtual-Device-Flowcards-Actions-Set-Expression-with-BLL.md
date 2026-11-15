@@ -19,15 +19,13 @@ Select the exact device, app, zone, capability, or saved AVD field that the card
 
 This card does not provide output tokens.
 
-A **token** is a value produced by a Flow card. Connect it from this card to the matching input on a later card instead of copying a live value by hand.
-
 ## How it works and limits
 
-Better Logic Library must be installed and its reflection integration enabled. Enter BLL syntax and choose a saved destination field that can hold the result.
+Better Logic Library must be installed and running. Enter a bare BLL expression, without `{[ ]}`, and choose a saved destination field that can hold the result. Enabling a reflection source is a separate setting for following that source's values, not a requirement for this action.
 
 ## Example
 
-Install Better Logic Library and enable its integration. For a Text field, enter the BLL expression `"Ready"`, choose **Nothing else**, and run the Flow. The field should display Ready. See the [BLL coding guide](https://github.com/Qluster-IT/nl.qluster-it.BetterLogicLibrary/wiki/BLL-Coding).
+Install Better Logic Library. For a Text field, enter the BLL expression `"Ready"`, choose **Nothing else**, and run the Flow. The field should display Ready. See [BLL coding](BLL-Coding) for the different expression formats.
 
 ## Related
 

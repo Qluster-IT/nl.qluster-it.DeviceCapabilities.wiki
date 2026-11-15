@@ -18,8 +18,6 @@ Select the exact device, app, zone, capability, or saved AVD field that the card
 
 This card does not provide output tokens.
 
-A **token** is a value produced by a Flow card. Connect it from this card to the matching input on a later card instead of copying a live value by hand.
-
 ## How it works and limits
 
 Choose one saved Camera field or **All Cameras** if offered, and connect a compatible image token to the card’s image input. A text URL is not an image token. Automatic URL refresh can later replace a Flow image.

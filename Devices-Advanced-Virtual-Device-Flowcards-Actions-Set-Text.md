@@ -19,11 +19,12 @@ Select the exact device, app, zone, capability, or saved AVD field that the card
 
 This card does not provide output tokens.
 
-A **token** is a value produced by a Flow card. Connect it from this card to the matching input on a later card instead of copying a live value by hand.
-
 ## How it works and limits
 
 Choose a named Text field or **All Texts** if offered. The optional mode controls whether matching AVD When cards also run. A saved field is required.
+
+Text supports [BLL coding](BLL-Coding), including text such as
+`Updated at {[date("HH:mm")]}`. The expression is evaluated when the action runs.
 
 ## Example
 

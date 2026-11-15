@@ -16,8 +16,6 @@ Select the exact device, app, zone, capability, or saved AVD field that the card
 
 This card does not provide output tokens.
 
-A **token** is a value produced by a Flow card. Connect it from this card to the matching input on a later card instead of copying a live value by hand.
-
 ## How it works and limits
 
 The condition is false if Homey cannot find the app or its state is not `running`. It does not check whether a particular device is ready.

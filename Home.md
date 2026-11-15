@@ -11,6 +11,7 @@ Welcome to the community wiki for **Device Capabilities**, a Homey app that adds
 | Connect a virtual field to a real device | [Flowcards](Devices-Advanced-Virtual-Device-Flowcards) and [AVD examples](AVD-Examples) |
 | Use capability, zone, or app Flow cards | [Flows](Flows) |
 | Manage icons, lists, expressions, or Flow templates | [App Settings](App-Settings) |
+| Use BLL expressions in text, lists or reflection | [BLL coding](BLL-Coding) |
 | Import or share an AVD or Flow | [Templates and The Exchanger File](Templates-and-Exchanger) |
 | Find an example or solve a problem | [Use Cases](Use-Cases) or [Troubleshooting](Troubleshooting) |
 | Check a term, integration, or source | [Glossary](Glossary) or [References](References) |
@@ -35,4 +36,5 @@ For app questions, examples, and user support, use the [Device Capabilities comm
 
 ## Navigation
 
-See the [wiki sidebar](_Sidebar) for the full page list.
+Use the sidebar for the main guides and indexes. The device and Flowcard
+indexes link to the individual reference pages.

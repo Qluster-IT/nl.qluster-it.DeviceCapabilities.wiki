@@ -19,11 +19,12 @@ Select the exact device, app, zone, capability, or saved AVD field that the card
 
 This card does not provide output tokens.
 
-A **token** is a value produced by a Flow card. Connect it from this card to the matching input on a later card instead of copying a live value by hand.
-
 ## How it works and limits
 
 Choose a saved field and supply text that exactly matches a configured option ID. The optional mode controls whether matching AVD When cards run.
+
+Value supports [BLL coding](BLL-Coding). An expression must evaluate to an
+existing option's case-sensitive ID, not its displayed title.
 
 ## Example
 
