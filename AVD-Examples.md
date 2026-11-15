@@ -129,6 +129,14 @@ The [community azimuth example](https://community.homey.app/t/create-a-new-devic
 
 See [Reflection and React](AVD-Reflection-and-React) for detailed adaptations and a warning about combining direct React with duplicate command Flows.
 
+## 11. Display images from an FTP folder
+
+The [FTP Client community example](https://community.homey.app/t/70876/62)
+uses JSON Handler to loop over file paths, obtains an FTP image token for
+each item, and updates an AVD camera field. See the
+[camera-field walkthrough](AVD-Camera-Fields#example-display-images-from-an-ftp-folder)
+for requirements, card connections, and path handling.
+
 ## Before using a community project
 
 - Review dependencies, permissions, source availability, and compatibility with your devices.
